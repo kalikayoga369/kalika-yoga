@@ -11,6 +11,7 @@
 <title>{{ seoTitle or title }}</title>
 <meta name="description" content="{{ description }}">
 {% if keywords %}<meta name="keywords" content="{{ keywords | join(', ') }}">{% endif %}
+{%- set donateUrl = site.donateUrl %}
 {%- set site = "https://kalika.yoga" %}
 {%- set pageUrl = site + page.url %}
 {#- Share image: a blog post's own cover image if it has one, otherwise the logo share card (1200x630). -#}
@@ -131,7 +132,7 @@
   </div>
   <div class="wrap impact">
     <a href="https://treegens.org" target="_blank" rel="noopener" aria-label="Treegens (opens in a new tab)"><img src="/img/treegens-logo.svg" alt="Treegens logo" width="150" height="34" loading="lazy"></a>
-    <p><strong>Every purchase gives back.</strong> 8% of all sales goes to <a href="https://treegens.org" target="_blank" rel="noopener">Treegens</a> to plant trees, and 1.5% funds carbon removal through Stripe Climate.</p>
+    <p><strong>Every purchase gives back.</strong> 8% of all sales goes to <a href="https://treegens.org" target="_blank" rel="noopener">Treegens</a> to plant trees, and 1.5% funds carbon removal through Stripe Climate.{% if donateUrl %} <a class="donate" href="{{ donateUrl }}">Donate trees</a>{% endif %}</p>
     <a class="climate" href="https://climate.stripe.com/YepG3W" target="_blank" rel="noopener"><img src="/img/stripe-climate.svg" alt="" width="34" height="24" loading="lazy">Stripe Climate member</a>
   </div>
   <div class="wrap base"><span>© <span class="year">2026</span> Kalika Yoga</span><a href="/privacy/">Privacy Policy</a></div>

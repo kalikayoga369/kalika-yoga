@@ -56,7 +56,16 @@
       </article>
     </div>
 
-    <p class="giveback reveal"><img src="/img/treegens-logo.svg" alt="Treegens logo" width="120" height="27" loading="lazy"><span><strong>Your Sadhana gives back:</strong> 8% of every purchase goes to Treegens to plant trees, and 1.5% funds carbon removal through Stripe Climate.</span></p>
+    <p class="giveback reveal"><img src="/img/treegens-logo.svg" alt="Treegens logo" width="120" height="27" loading="lazy"><span><strong>Your Sadhana gives back:</strong> 8% of every purchase goes to Treegens to plant trees, and 1.5% funds carbon removal through Stripe Climate.</span>{% if site.donateUrl %}<a class="btn" href="{{ site.donateUrl }}">Donate Trees</a>{% endif %}</p>
 
   </div>
+
+  {#- Shown when someone presses Book Now, before they go to the payment page (src/main.js) -#}
+  <dialog class="give" id="give" aria-labelledby="give-title">
+    <img src="/img/treegens-logo.svg" alt="Treegens logo" width="120" height="27">
+    <h3 id="give-title">Your Sadhana plants trees</h3>
+    <p>8% of your purchase goes to Treegens to plant trees.{% if site.donateUrl %} If you desire, you can add more mangroves as a donation on the payment page: $0.10 plants one mangrove.{% endif %}</p>
+    <a class="btn" id="give-go" href="#">Continue to Payment</a>
+    <form method="dialog"><button>Go back</button></form>
+  </dialog>
 </section>

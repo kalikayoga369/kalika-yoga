@@ -74,3 +74,11 @@ document.querySelector('#consult-form')?.addEventListener('submit', e => {
 });
 
 document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
+
+// Book Now: first tell the buyer what their purchase gives back, then go on to the payment page
+const give = document.querySelector('#give');
+if (give?.showModal) $$('.card a[href*="buy.stripe.com"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  give.querySelector('#give-go').href = a.href;
+  give.showModal();
+}));

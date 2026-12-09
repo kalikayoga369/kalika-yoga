@@ -12,21 +12,11 @@ eleventyExcludeFromCollections: true
     <h1 class="reveal" style="--i:1">{{ "Book Your First Class" if site.bookingUrl else "Thank You" }}</h1>
     {%- if site.bookingUrl %}
     <p class="reveal" style="--i:2; max-width:36rem; margin-inline:auto">Satya has your details. Choose a time below for your first one hour class and consultation.</p>
+    {#- Google Calendar booking page (set at /admin, Settings > Scheduling), shown inside the page -#}
     <div class="booking reveal" style="--i:3">
-      <iframe id="booking" src="{{ site.bookingUrl }}{{ '&' if '?' in site.bookingUrl else '?' }}theme=light" title="Book your first class with Satya" loading="lazy"></iframe>
+      <iframe src="{{ site.bookingUrl }}{{ '&' if '?' in site.bookingUrl else '?' }}gv=true" title="Book your first class with Satya" loading="lazy"></iframe>
     </div>
-    <p class="reveal" style="--i:4; margin-top:1.5rem"><a id="booking-link" class="btn" href="{{ site.bookingUrl }}" target="_blank" rel="noopener">Open the booking page</a></p>
-    <script>
-      // Carry name and email over from the enrollment form so they don't retype them.
-      const who = JSON.parse(sessionStorage.getItem("enrollee") || "{}");
-      if (who.email) {
-        const q = new URLSearchParams({ name: who.name, email: who.email }).toString();
-        for (const [id, attr] of [["booking", "src"], ["booking-link", "href"]]) {
-          const el = document.getElementById(id), u = el.getAttribute(attr);
-          el.setAttribute(attr, u + (u.includes("?") ? "&" : "?") + q);
-        }
-      }
-    </script>
+    <p class="reveal" style="--i:4; margin-top:1.5rem"><a class="btn" href="{{ site.bookingUrl }}" target="_blank" rel="noopener">Open the booking page</a></p>
     {%- else %}
     <p class="reveal" style="--i:2; max-width:36rem; margin-inline:auto">Satya has your details and will reach out by email soon to schedule your first class. Om Krim Kalikaye Namaha.</p>
     <p class="reveal" style="--i:3; margin-top:2rem"><a class="btn" href="/reflections/">Read Reflections</a></p>
