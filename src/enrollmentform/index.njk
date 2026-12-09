@@ -44,7 +44,7 @@ eleventyExcludeFromCollections: true
   // Stripe redirects here with ?path=14|40|90, so the path is pre-selected.
   const p = new URLSearchParams(location.search).get("path");
   if (p) document.querySelector('select[name="path"]').value = p;
-  // Remember name + email so the booking calendar on the next page is pre-filled.
+  // Remember name + email for the next page.
   document.querySelector('form[name="enrollment"]').addEventListener("submit", e => {
     const f = e.target;
     sessionStorage.setItem("enrollee", JSON.stringify({ name: (f["first-name"].value + " " + f["last-name"].value).trim(), email: f.email.value }));

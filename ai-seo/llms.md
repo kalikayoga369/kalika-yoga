@@ -32,8 +32,8 @@ With unwavering devotion to the Divine Mother, Satya holds sacred space for you 
 
 ## How to enroll
 1. Choose your path: select 14, 40 or 90 days and complete payment.
-2. Share your details: fill out the short enrollment form with the link that appears after payment.
-3. Schedule your class: Satya emails within 24 hours to arrange a Google Meet video class.
+2. Share your details: after payment you go straight to the short enrollment form.
+3. Schedule your class: then choose a time for a Google Meet video class on Satya's booking calendar.
 4. Begin your Sadhana: receive your mantras, written guide and audio recordings.
 
 ## Optional
