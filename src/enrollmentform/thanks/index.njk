@@ -12,17 +12,11 @@ eleventyExcludeFromCollections: true
     <h1 class="reveal" style="--i:1">{{ "Book Your First Class" if site.bookingUrl else "Thank You" }}</h1>
     {%- if site.bookingUrl %}
     <p class="reveal" style="--i:2; max-width:36rem; margin-inline:auto">Satya has your details. Choose a time below for your first one hour class and consultation.</p>
-    <div class="booking reveal" style="--i:3" id="booking" data-meeting-url="{{ site.bookingUrl }}" data-meeting-title="Book your first class with Satya">
-      <a class="btn" href="{{ site.bookingUrl }}" data-meeting-fallback>Open the booking page</a>
+    {#- Google Calendar booking page (set at /admin, Settings > Scheduling), shown inside the page -#}
+    <div class="booking reveal" style="--i:3">
+      <iframe src="{{ site.bookingUrl }}{{ '&' if '?' in site.bookingUrl else '?' }}gv=true" title="Book your first class with Satya" loading="lazy"></iframe>
     </div>
-    <script>
-      // Carry name and email over from the enrollment form so they don't retype them.
-      const who = JSON.parse(sessionStorage.getItem("enrollee") || "{}"), box = document.getElementById("booking");
-      if (who.name) box.dataset.meetingName = who.name;
-      if (who.email) box.dataset.meetingEmail = who.email;
-    </script>
-    {#- treely.si's embed: puts the calendar in the box above and sizes it to fit -#}
-    <script src="https://treely.si/meeting/embed.js" defer></script>
+    <p class="reveal" style="--i:4; margin-top:1.5rem"><a class="btn" href="{{ site.bookingUrl }}" target="_blank" rel="noopener">Open the booking page</a></p>
     {%- else %}
     <p class="reveal" style="--i:2; max-width:36rem; margin-inline:auto">Satya has your details and will reach out by email soon to schedule your first class. Om Krim Kalikaye Namaha.</p>
     <p class="reveal" style="--i:3; margin-top:2rem"><a class="btn" href="/reflections/">Read Reflections</a></p>

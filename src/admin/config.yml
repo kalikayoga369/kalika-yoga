@@ -37,7 +37,7 @@ collections:
         label: Scheduling
         file: src/_data/site.json
         fields:
-          - { label: "Booking link (your treely.si booking page, e.g. https://treely.si/satya/first-class)", name: bookingUrl, widget: string, required: false, hint: "Shown on the page people see after the enrollment form, so they can book their first class. Leave empty to hide it." }
+          - { label: "Booking link (your Google Calendar booking page, starts with https://calendar.google.com/calendar/appointments/schedules/)", name: bookingUrl, widget: string, required: false, hint: "Shown on the page people see after the enrollment form, so they can book their first class. Leave empty to hide it." }
           - { label: "Tree donation link (Stripe payment link for mangroves at $0.10 each)", name: donateUrl, widget: string, required: false, hint: "Shows the Donate Trees buttons, and tells buyers they can add mangroves on the payment page. Only fill it in once the Stripe payment links offer the mangrove add-on. Leave empty to hide." }
 
       - name: seo
