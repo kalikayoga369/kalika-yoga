@@ -344,3 +344,10 @@ section { position: relative; }
 .give form button { margin-top: 1rem; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .impact .donate { text-decoration: underline; white-space: nowrap; }
 .giveback .btn { flex: none; padding: .8em 1.5em; }
+
+/* One cursor everywhere: a crescent moon (teal with a thin parchment edge so it shows on light and dark sections). It stays the same over buttons and links. */
+:root { --cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M20%204a12%2012%200%201%200%208%2020A10%2010%200%200%201%2020%204z%22%20fill%3D%22%23002E2D%22%20stroke%3D%22%23FFF7DE%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 8 16, auto; }
+html, html * { cursor: var(--cursor) !important; }
+/* Buttons lift 2px on hover; this invisible strip under each button keeps the mouse "on" it while it lifts, so the hover no longer flickers. */
+.btn { position: relative; }
+.btn::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -4px; }
