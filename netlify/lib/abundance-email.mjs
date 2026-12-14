@@ -30,7 +30,7 @@ export function emailParts(token) {
 <tr><td align="center" style="padding:40px 32px 8px;">
 <img src="${SITE}/img/logo.png" width="72" height="72" alt="Kalika Yoga" style="display:block;border:0;">
 <p style="margin:16px 0 0;font:500 12px/1 ${sans};letter-spacing:4px;text-transform:uppercase;color:#D9B56A;">Kalika Yoga™</p>
-<h1 style="margin:12px 0 0;font:500 34px/1.15 ${serif};color:#FFF7DE;">The Abundance Mantra Sadhana</h1>
+<h1 style="margin:12px 0 0;font:500 34px/1.15 ${serif};color:#FFF7DE;">Abundance Mantra Sadhana</h1>
 </td></tr>
 <tr><td style="padding:24px 32px 8px;font:300 17px/1.7 ${sans};color:#FFF7DE;text-align:center;">${esc(THANKS)}</td></tr>
 <tr><td align="center" style="padding:20px 32px 28px;">
