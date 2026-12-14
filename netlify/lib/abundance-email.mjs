@@ -8,6 +8,7 @@ const FROM = "hello@kalika.yoga";
 const SUBJECT = "Your Abundance Mantra Sadhana";
 const THANKS = "Thank you for your donation. By giving, you have planted a seed of abundance. May it grow into a healthier, happier life for you.";
 const BUTTON = "Download Your Files";
+const SIGNOFF = "With love, Satya";
 const POINTS = [
   "Open this link on the device you want to listen on (phone, tablet or computer). Each recording can only be downloaded once.",
   "Download in a place with good WiFi or phone signal, so the download doesn't get interrupted.",
@@ -41,10 +42,11 @@ export function emailParts(token) {
 ${POINTS.map(p => `<p style="margin:0 0 10px;">✦&nbsp; ${esc(p).replace("hello@kalika.yoga", '<a href="mailto:hello@kalika.yoga" style="color:#2E002A;">hello@kalika.yoga</a>')}</p>`).join("")}
 </td></tr></table>
 </td></tr>
+<tr><td align="center" style="padding:0 32px 36px;font:italic 500 22px/1.3 ${serif};color:#D9B56A;">${SIGNOFF}</td></tr>
 </table>
 <p style="margin:20px 0 0;font:300 12px/1.6 ${sans};color:#002E2D;">If the button doesn't open, copy this link into your browser:<br><a href="${link}" style="color:#2E002A;word-break:break-all;">${link}</a></p>
 </td></tr></table></body></html>`;
-  const text = `${THANKS}\n\n${BUTTON}: ${link}\n\n${POINTS.map(p => `* ${p}`).join("\n")}\n`;
+  const text = `${THANKS}\n\n${BUTTON}: ${link}\n\n${POINTS.map(p => `* ${p}`).join("\n")}\n\n${SIGNOFF}\n`;
   return { subject: SUBJECT, html, text };
 }
 
