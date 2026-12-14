@@ -82,3 +82,16 @@ if (give?.showModal) $$('.card a[href*="buy.stripe.com"]').forEach(a => a.addEve
   give.querySelector('#give-go').href = a.href;
   give.showModal();
 }));
+
+// Abundance pop-up (Home and Services): opens once, then stays away for 7 days after it is closed
+const abPop = document.querySelector('#abundance-pop');
+if (abPop?.showModal) {
+  const KEY = 'abundancePopClosed', WEEK = 7 * 864e5;
+  let seen = 0;
+  try { seen = Number(localStorage.getItem(KEY)) || 0; } catch {}
+  if (Date.now() - seen > WEEK) setTimeout(() => { if (!document.querySelector('dialog[open]')) abPop.showModal(); }, 2500);
+  const remember = () => { try { localStorage.setItem(KEY, Date.now()); } catch {} };
+  abPop.addEventListener('close', remember);
+  abPop.querySelector('a').addEventListener('click', remember);
+  abPop.addEventListener('click', e => { if (e.target === abPop) abPop.close(); }); // tap outside to close
+}
