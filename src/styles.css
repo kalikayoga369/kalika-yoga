@@ -398,7 +398,9 @@ html, html * { cursor: var(--cursor) !important; }
 .ab-files { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: .8rem; text-align: left; }
 .ab-files li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fff; border: 1px solid rgb(0 46 45 / .12); border-radius: 18px; padding: .9rem 1rem .9rem 1.4rem; }
 .ab-files span { font-weight: 400; overflow-wrap: anywhere; }
-.ab-files form { flex: none; }
+.ab-files form, .connect .ab-files form { flex: none; display: block; margin: 0; max-width: none; gap: 0; }
+.ab-files li { padding: .8rem .9rem .8rem 1.4rem; }
+.ab-files .btn { min-width: 10.5rem; text-align: center; }
 .ab-files .btn { padding: .8em 1.5em; }
 .ab-files .btn:disabled { background: var(--sage); border-color: var(--sage); color: var(--teal); opacity: .8; transform: none; }
 @media (max-width: 520px) { .ab-files li { flex-direction: column; align-items: stretch; text-align: center; } }
