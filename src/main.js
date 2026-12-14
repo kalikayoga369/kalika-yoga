@@ -83,29 +83,21 @@ if (give?.showModal) $$('.card a[href*="buy.stripe.com"]').forEach(a => a.addEve
   give.showModal();
 }));
 
-// Abundance pop-up (Home and Services): opens once the visitor scrolls to "Universal by nature" (Home)
-// or the Sadhana cards (Services). It never moves the page, and after it is closed it stays away for 7 days.
+// Abundance pop-up (Home and Services): opens every visit, once the visitor scrolls to "Universal by nature" (Home)
+// or the Sadhana cards (Services). It never moves the page.
 const abPop = document.querySelector('#abundance-pop');
 if (abPop?.showModal) {
-  const KEY = 'abundancePopClosed', WEEK = 7 * 864e5;
-  let seen = 0, keepY = 0;
-  try { seen = Number(localStorage.getItem(KEY)) || 0; } catch {}
-  if (location.hostname.includes('deploy-preview')) seen = 0; // preview copies: always show it, for checking
+  let keepY = 0;
   const stay = () => scrollTo({ top: keepY, behavior: 'instant' });
-  const remember = () => { try { localStorage.setItem(KEY, Date.now()); } catch {} };
-  const open = () => {
+  const watch = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    watch.disconnect();
     if (document.querySelector('dialog[open]')) return;
     keepY = scrollY;
     abPop.showModal();
     stay();
-  };
-  if (Date.now() - seen > WEEK) {
-    const watch = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { watch.disconnect(); open(); }
-    }, { threshold: 0.6 });
-    $$('[data-ab-pop]').forEach(el => watch.observe(el));
-  }
-  abPop.addEventListener('close', () => { remember(); stay(); requestAnimationFrame(stay); });
-  abPop.querySelector('a').addEventListener('click', remember);
+  }, { threshold: 0.6 });
+  $$('[data-ab-pop]').forEach(el => watch.observe(el));
+  abPop.addEventListener('close', () => { stay(); requestAnimationFrame(stay); });
   abPop.addEventListener('click', e => { if (e.target === abPop) abPop.close(); }); // tap outside to close
 }
