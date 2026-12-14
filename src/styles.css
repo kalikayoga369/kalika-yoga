@@ -385,7 +385,7 @@ html, html * { cursor: var(--cursor) !important; }
 .ab-points { list-style: none; padding: 0; display: grid; gap: .9rem; }
 
 /* pop-up */
-.ab-pop { position: relative; padding-top: 2.8rem; }
+.ab-pop { padding-top: 2.8rem; } /* stays fixed in the middle of the screen (no position override) */
 .ab-pop h3 { font-size: 2rem; color: var(--plum); }
 .ab-close-form { position: absolute; top: .6rem; right: .8rem; }
 .give form .ab-close { margin: 0; font-size: 2rem; line-height: 1; text-decoration: none; padding: .2rem .6rem; }
