@@ -82,3 +82,22 @@ if (give?.showModal) $$('.card a[href*="buy.stripe.com"]').forEach(a => a.addEve
   give.querySelector('#give-go').href = a.href;
   give.showModal();
 }));
+
+// Abundance pop-up (Home and Services): opens every visit, once the visitor scrolls to "Universal by nature" (Home)
+// or the Sadhana cards (Services). It never moves the page.
+const abPop = document.querySelector('#abundance-pop');
+if (abPop?.showModal) {
+  let keepY = 0;
+  const stay = () => scrollTo({ top: keepY, behavior: 'instant' });
+  const watch = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    watch.disconnect();
+    if (document.querySelector('dialog[open]')) return;
+    keepY = scrollY;
+    abPop.showModal();
+    stay();
+  }, { threshold: 0.6 });
+  $$('[data-ab-pop]').forEach(el => watch.observe(el));
+  abPop.addEventListener('close', () => { stay(); requestAnimationFrame(stay); });
+  abPop.addEventListener('click', e => { if (e.target === abPop) abPop.close(); }); // tap outside to close
+}

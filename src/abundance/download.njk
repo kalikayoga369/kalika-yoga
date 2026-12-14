@@ -1,0 +1,79 @@
+---
+layout: base.njk
+permalink: /abundance/download/
+title: "Your Abundance Mantra Sadhana | Kalika Yoga"
+description: "Your private download page."
+lightFooter: true
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- Private download page. Files are listed by /api/abundance/access (netlify/functions).
+    Only pressing a Download button counts as a download; opening the page does not. -#}
+<main class="connect pad ab-download" style="padding-top:9rem;min-height:70vh">
+  <div class="lotus-bg" data-rotate="0.03" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="ab-logo" src="/img/logo.png" alt="Kalika Yoga lotus logo with the Bija mantra Krim" width="84" height="84">
+    <h1>Abundance Mantra Sadhana</h1>
+    <p class="ab-thanks">Thank you for your donation. By giving, you have planted a seed of abundance. May it grow into a healthier, happier life for you.</p>
+
+    <ul class="ab-points">
+      <li>Open this link on the device you want to listen on (phone, tablet or computer). Each recording can only be downloaded once.</li>
+      <li>Download in a place with good WiFi or phone signal, so the download doesn't get interrupted.</li>
+      <li>This link works for 6 hours.</li>
+      <li>If you need assistance or have issues downloading, email <a href="mailto:hello@kalika.yoga">hello@kalika.yoga</a>.</li>
+    </ul>
+
+    <p class="ab-status" id="ab-status" role="status">Preparing your files…</p>
+    <ul class="ab-files" id="ab-files" hidden></ul>
+  </div>
+</main>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const status = document.getElementById('ab-status');
+  const list = document.getElementById('ab-files');
+  const msg = {
+    used: 'That file has already been downloaded.',
+    expired: 'This link has expired.',
+    invalid: 'This link is not valid.',
+    error: 'Something went wrong. Please try again in a moment.',
+  };
+  const help = ' If you need assistance, email <a href="mailto:hello@kalika.yoga">hello@kalika.yoga</a>.';
+  let tries = 0;
+
+  async function load() {
+    const p = q.get('t') ? 't=' + encodeURIComponent(q.get('t')) : 'session_id=' + encodeURIComponent(q.get('session_id') || '');
+    let d;
+    try { d = await (await fetch('/api/abundance/access?' + p, { cache: 'no-store' })).json(); }
+    catch { d = { status: 'error' }; }
+    // sample view for checking the design on preview copies only (never on kalika.yoga)
+    if (q.get('sample') && location.hostname.includes('deploy-preview')) d = { status: 'ok', token: 'sample', files: [
+      'Om Sri Hanumate Namaha.m4a', 'Om Gam Ganapataye Namaha.m4a', 'Om Shrim Maha Lakshmiyei Namaha.m4a',
+      'Mantra Meanings and Pronunciation.m4a', 'Flourishing.png', 'Flourishing (no background).png', 'Abundance Mantra Sadhana Guide.pdf'
+    ].map((name, i) => ({ key: 's' + i, name, downloaded: i === 0 })) };
+    if (d.status === 'pending' && tries++ < 40) return setTimeout(load, 3000); // payment just finished; wait for Stripe
+    if (d.status !== 'ok') { status.innerHTML = (msg[d.status] || msg.invalid) + help; return; }
+
+    // after a download, keep the token in the address so the page still works if reloaded
+    if (!q.get('t') && !q.get('sample')) history.replaceState(null, '', '?t=' + encodeURIComponent(d.token));
+    status.innerHTML = q.get('e') && msg[q.get('e')] ? msg[q.get('e')] + help : '';
+    status.hidden = !status.innerHTML;
+    list.innerHTML = d.files.map(f => `
+      <li>
+        <span>${f.name}</span>
+        <form method="POST" action="/api/abundance/download">
+          <input type="hidden" name="t" value="${d.token}"><input type="hidden" name="f" value="${f.key}">
+          <button class="btn" ${f.downloaded ? 'disabled' : ''}>${f.downloaded ? 'Downloaded' : 'Download'}</button>
+        </form>
+      </li>`).join('');
+    list.hidden = false;
+    // once pressed, show it as downloaded (the file itself opens or saves without leaving this page)
+    list.querySelectorAll('form').forEach(form => form.addEventListener('submit', () => {
+      const b = form.querySelector('button');
+      setTimeout(() => { b.disabled = true; b.textContent = 'Downloaded'; }, 50);
+    }));
+  }
+  load();
+})();
+</script>
