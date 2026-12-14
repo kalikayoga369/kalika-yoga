@@ -368,7 +368,7 @@ html, html * { cursor: var(--cursor) !important; }
 .ab-list li { padding-left: 1.5rem; position: relative; }
 .ab-list li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
 .ab-list.small { font-size: .98rem; }
-.ab-list strong { font-weight: 500; color: var(--plum); }
+.ab-mantras li { font-weight: 500; color: var(--plum); }
 .ab-box { background: var(--sage); border-radius: 24px; padding: clamp(1.6rem, 3vw, 2.4rem); }
 .ab-price { font: 500 clamp(1.6rem, 2.6vw, 2rem)/1.2 var(--serif); color: var(--plum); margin: 1.4rem 0 1rem; }
 .ab-donate { width: 100%; text-align: center; }
