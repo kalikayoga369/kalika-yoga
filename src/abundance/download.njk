@@ -47,11 +47,16 @@ eleventyExcludeFromCollections: true
     let d;
     try { d = await (await fetch('/api/abundance/access?' + p, { cache: 'no-store' })).json(); }
     catch { d = { status: 'error' }; }
+    // sample view for checking the design on preview copies only (never on kalika.yoga)
+    if (q.get('sample') && location.hostname.includes('deploy-preview')) d = { status: 'ok', token: 'sample', files: [
+      'Om Sri Hanumate Namaha.m4a', 'Om Gam Ganapataye Namaha.m4a', 'Om Shrim Maha Lakshmiyei Namaha.m4a',
+      'Mantra Meanings and Pronunciation.m4a', 'Flourishing.png', 'Flourishing (no background).png', 'Abundance Mantra Sadhana Guide.pdf'
+    ].map((name, i) => ({ key: 's' + i, name, downloaded: i === 0 })) };
     if (d.status === 'pending' && tries++ < 40) return setTimeout(load, 3000); // payment just finished; wait for Stripe
     if (d.status !== 'ok') { status.innerHTML = (msg[d.status] || msg.invalid) + help; return; }
 
     // after a download, keep the token in the address so the page still works if reloaded
-    if (!q.get('t')) history.replaceState(null, '', '?t=' + encodeURIComponent(d.token));
+    if (!q.get('t') && !q.get('sample')) history.replaceState(null, '', '?t=' + encodeURIComponent(d.token));
     status.innerHTML = q.get('e') && msg[q.get('e')] ? msg[q.get('e')] + help : '';
     status.hidden = !status.innerHTML;
     list.innerHTML = d.files.map(f => `
