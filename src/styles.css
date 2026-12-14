@@ -352,21 +352,35 @@ html, html * { cursor: var(--cursor) !important; }
 .btn { position: relative; }
 .btn::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -4px; }
 
-/* ---------- Abundance Mantra Sadhana ---------- */
-.abundance .hero .sub { font: italic 400 clamp(1.4rem, 3vw, 2rem)/1.3 var(--serif); color: var(--gold); margin: 1.2rem auto 2.4rem; }
-.ab-intro { max-width: 44rem; font-size: 1.2rem; }
-.abundance .equation h2 { margin-bottom: 2.5rem; }
-.abundance .defs b { color: var(--plum); }
-.abundance .paths .wrap > h2 { text-align: center; }
-.ab-card { max-width: 40rem; margin: 2.5rem auto 0; border-radius: 200px 200px 24px 24px; }
-.ab-card ul { padding-top: 1rem; }
-.ab-price { font: 400 1.9rem/1.2 var(--serif); color: var(--gold); margin-bottom: 1.6rem; }
-.ab-price strong { font-weight: 500; }
-.ab-after { max-width: 44rem; text-align: center; }
-.ab-after ul, .ab-points { list-style: none; padding: 0; display: grid; gap: .9rem; }
+/* ---------- Abundance Mantra Sadhana (one short page) ---------- */
+.ab-hero { min-height: 0; padding: 0; }
+.ab-hero .yantra { width: min(90vmin, 760px); opacity: .16; }
+.ab-hero .hero-inner { padding: 130px 16px 70px; }
+.ab-hero h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); }
+.ab-hero .sub { font: italic 400 clamp(1.3rem, 2.6vw, 1.8rem)/1.3 var(--serif); color: var(--gold); margin: 1rem auto 1.8rem; }
+.ab-main { padding: clamp(40px, 6vw, 70px) 0 clamp(50px, 7vw, 80px); }
+.ab-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.8rem, 4vw, 3.5rem); align-items: start; }
+.ab-text { font-size: 1.12rem; }
+.ab-main h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 1.8rem 0 .8rem; }
+.ab-box h2 { margin-top: 0; }
+.ab-main h3 { font-size: 1.5rem; margin: 1.8rem 0 .6rem; }
+.ab-list { list-style: none; padding: 0; display: grid; gap: .55rem; }
+.ab-list li { padding-left: 1.5rem; position: relative; }
+.ab-list li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); }
+.ab-list.small { font-size: .98rem; }
+.ab-list strong { font-weight: 500; color: var(--plum); }
+.ab-box { background: var(--sage); border-radius: 24px; padding: clamp(1.6rem, 3vw, 2.4rem); }
+.ab-price { font: 500 clamp(1.6rem, 2.6vw, 2rem)/1.2 var(--serif); color: var(--plum); margin: 1.4rem 0 1rem; }
+.ab-donate { width: 100%; text-align: center; }
+.ab-deeper { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.8rem; border-top: 1px solid rgb(0 46 45 / .15); }
+.ab-deeper h3 { margin: 0 0 .3rem; }
+.ab-deeper .btn { flex: none; }
+@media (max-width: 860px) {
+  .ab-grid { grid-template-columns: 1fr; }
+  .ab-deeper { flex-direction: column; align-items: flex-start; }
+}
 .ab-after li::before, .ab-points li::before { content: "✦  "; color: var(--gold); }
-.ab-deeper { text-align: center; max-width: 44rem; }
-.ab-deeper .btn { margin-top: 2rem; }
+.ab-points { list-style: none; padding: 0; display: grid; gap: .9rem; }
 
 /* pop-up */
 .ab-pop { position: relative; padding-top: 2.8rem; }
