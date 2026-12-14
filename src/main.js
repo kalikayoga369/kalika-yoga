@@ -90,6 +90,7 @@ if (abPop?.showModal) {
   const KEY = 'abundancePopClosed', WEEK = 7 * 864e5;
   let seen = 0, keepY = 0;
   try { seen = Number(localStorage.getItem(KEY)) || 0; } catch {}
+  if (location.hostname.includes('deploy-preview')) seen = 0; // preview copies: always show it, for checking
   const stay = () => scrollTo({ top: keepY, behavior: 'instant' });
   const remember = () => { try { localStorage.setItem(KEY, Date.now()); } catch {} };
   const open = () => {
