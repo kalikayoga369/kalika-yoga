@@ -83,15 +83,28 @@ if (give?.showModal) $$('.card a[href*="buy.stripe.com"]').forEach(a => a.addEve
   give.showModal();
 }));
 
-// Abundance pop-up (Home and Services): opens once, then stays away for 7 days after it is closed
+// Abundance pop-up (Home and Services): opens once the visitor scrolls to "Universal by nature" (Home)
+// or the Sadhana cards (Services). It never moves the page, and after it is closed it stays away for 7 days.
 const abPop = document.querySelector('#abundance-pop');
 if (abPop?.showModal) {
   const KEY = 'abundancePopClosed', WEEK = 7 * 864e5;
-  let seen = 0;
+  let seen = 0, keepY = 0;
   try { seen = Number(localStorage.getItem(KEY)) || 0; } catch {}
-  if (Date.now() - seen > WEEK) setTimeout(() => { if (!document.querySelector('dialog[open]')) abPop.showModal(); }, 2500);
+  const stay = () => scrollTo({ top: keepY, behavior: 'instant' });
   const remember = () => { try { localStorage.setItem(KEY, Date.now()); } catch {} };
-  abPop.addEventListener('close', remember);
+  const open = () => {
+    if (document.querySelector('dialog[open]')) return;
+    keepY = scrollY;
+    abPop.showModal();
+    stay();
+  };
+  if (Date.now() - seen > WEEK) {
+    const watch = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { watch.disconnect(); open(); }
+    }, { threshold: 0.6 });
+    $$('[data-ab-pop]').forEach(el => watch.observe(el));
+  }
+  abPop.addEventListener('close', () => { remember(); stay(); requestAnimationFrame(stay); });
   abPop.querySelector('a').addEventListener('click', remember);
   abPop.addEventListener('click', e => { if (e.target === abPop) abPop.close(); }); // tap outside to close
 }
