@@ -83,9 +83,9 @@ if (give?.showModal) $$('.card a[href*="buy.stripe.com"]').forEach(a => a.addEve
   give.showModal();
 }));
 
-// Abundance pop-up (Home and Services): opens every visit, once the visitor scrolls to "Universal by nature" (Home)
+// Offering pop-up (Home; now the Kali Mantra Sadhana, before that Abundance): opens every visit, once the visitor scrolls to "Universal by nature" (Home)
 // or the Sadhana cards (Services). It never moves the page.
-const abPop = document.querySelector('#abundance-pop');
+const abPop = document.querySelector('#kali-pop, #abundance-pop');
 if (abPop?.showModal) {
   let keepY = 0;
   const stay = () => scrollTo({ top: keepY, behavior: 'instant' });
