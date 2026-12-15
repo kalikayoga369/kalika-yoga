@@ -429,3 +429,4 @@ html, html * { cursor: var(--cursor) !important; }
 .mlc-form input, .mlc-form textarea { background: #fff; }
 .mlc-form .choice label { background: var(--sage); }
 .mlc-status { text-align: center; }
+.notice .notice-btn { display: table; margin: 1.1rem auto 0; }
