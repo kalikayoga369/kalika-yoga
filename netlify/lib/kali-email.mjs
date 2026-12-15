@@ -6,7 +6,7 @@ const FROM = "hello@kalika.yoga";
 
 // THANKS is new wording awaiting the owner's approval; the rest matches the approved Abundance email.
 const SUBJECT = "Your Kali Mantra Sadhana";
-const THANKS = "Thank you for receiving the Kali Mantra Sadhana. May Kali Ma purify and protect you, and align you with your dharma.";
+const THANKS = "Congratulations on taking a sacred step closer to Kali Ma and your dharma. May Kali Ma protect you on your journey.";
 const BUTTON = "Download Your Files";
 const SIGNOFF = "With love, Satya";
 const POINTS = [
