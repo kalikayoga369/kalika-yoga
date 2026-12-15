@@ -4,9 +4,9 @@ import { SITE } from "./kali.mjs";
 
 const FROM = "hello@kalika.yoga";
 
-// THANKS is new wording awaiting the owner's approval; the rest matches the approved Abundance email.
+// Wording approved by the owner (2026-12-15). Never reword it here without her say.
 const SUBJECT = "Your Kali Mantra Sadhana";
-const THANKS = "Congratulations on taking a sacred step closer to Kali Ma and your dharma. May Kali Ma protect you on your journey.";
+const THANKS = "Congratulations, you have taken a sacred step toward Kali Ma and your dharma. May Kali Ma protect you on your journey.";
 const BUTTON = "Download Your Files";
 const SIGNOFF = "With love, Satya";
 const POINTS = [
