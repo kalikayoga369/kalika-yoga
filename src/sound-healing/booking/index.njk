@@ -1,0 +1,30 @@
+---
+layout: base.njk
+permalink: /sound-healing/booking/
+title: "Shamanic Sound Healing Booking | Kalika Yoga"
+lightFooter: true
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- Stripe's $130 "Shamanic Sound Healing" payment link sends people here after paying. -#}
+<main class="connect pad" style="padding-top:9rem">
+  <div class="lotus-bg" data-rotate="0.03" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal">Thank you for booking</span>
+    <h1 class="reveal" style="--i:1">Shamanic Sound Healing</h1>
+    <p class="reveal" style="--i:2; max-width:38rem; margin-inline:auto">Your payment is complete. Share a little about yourself, then choose a time for your session.</p>
+    <form name="sound-healing" method="POST" action="/sound-healing/booking/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="reveal" style="--i:3">
+      <input type="hidden" name="form-name" value="sound-healing">
+      <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+      <div class="row">
+        <label>First name *<input name="first-name" required autocomplete="given-name"></label>
+        <label>Last name<input name="last-name" autocomplete="family-name"></label>
+      </div>
+      <label>Email *<input type="email" name="email" required autocomplete="email"></label>
+      <label class="check"><input type="checkbox" name="newsletter" value="yes"> Sign up for news and updates</label>
+      <label>What are you seeking? *<textarea name="seeking" rows="4" required placeholder="Share what you'd love to invite into your life."></textarea></label>
+      <label>What city and country do you live in, and what is your time zone? *<input name="location-timezone" required placeholder="e.g. Ubud, Indonesia (GMT+8)"></label>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </div>
+</main>

@@ -1,0 +1,92 @@
+---
+layout: base.njk
+seoPage: mandala   # title, Google description and keywords: src/_data/seo.json (editable at /admin, Settings > Page SEO)
+permalink: /mandala-light-codes/
+title: "Mandala Light Codes | Kalika Yoga"
+crumb: Mandala Light Codes
+# Stripe payment link for one Mandala Light Code ($33). After the request form is sent, the visitor goes here.
+stripeLink: "https://buy.stripe.com/7sY28rghy6qg16F7Oq8k806"
+---
+{#- The owner's own wording (from her earlier Light Codes page), with dashes removed. Never reword it. -#}
+<main class="mlc">
+  <div class="mlc-bg" aria-hidden="true"></div>
+  <div class="wrap mlc-wrap">
+    <h1>Mandala Light Codes</h1>
+    <p class="mlc-sub">Custom Mandala Light Codes for Metamorphosis</p>
+
+    <div class="mlc-text">
+      <p>Embody transformation while meditating with your personalized Mandala Light Code. The Mandala Light Codes are meticulously curated to guide you through inner regeneration, clarity, metamorphosis, and alignment with your highest divine potential. Each Mandala Light Code is a bespoke creation, infused with specific energies and intentions, crafted to transition a negative mindset into positive states of being. Whatever your positive intention may be, these Mandala Light Codes represent a powerful investment in your personal growth, supporting you in transformative and profound ways.</p>
+
+      <p>Since ancient times, across various cultures, mandalas have served as powerful tools for meditation, healing, and transformation. Recognized for their ability to center the mind and soothe the inner world, their intricate designs often symbolize the universe, the self, or the web of all existence. The bindu, or the central point of a mandala, represents the profound stillness and unity one can achieve when distractions fade away.</p>
+
+      <p>In the practices of yoga and meditation, the concept of drishti, a focused gaze, is employed to turn awareness inward. This gaze can be internal or directed towards an external object or point. Whether in a yoga posture (asana) or during seated meditation, concentrating on a single point quiets the mind, cultivating harmony among body, breath, mind, and heart. This practice not only enhances mental clarity but also aids in achieving balance across physical, mental, emotional, and spiritual dimensions. Similarly, when engaging with a Mandala Light Code, your gaze links you to divine vibrations, frequencies, and positive intentions, guiding your consciousness into a realm of clarity and alignment.</p>
+
+      <p>In yoga teachings, the inner gaze is always meant to rest on God. When that feels difficult, a Mandala Light Code helps turn the inner gaze toward the Divine, inviting blessings from the Most High into your life.</p>
+
+      <p>The allure of Mandala Light Codes resides in their universal compatibility, transcending all belief systems. Nondenominational and welcoming, they can be embraced by individuals from diverse spiritual backgrounds. Grounded in ancient wisdom yet infused with contemporary energetic healing, they bridge timeless knowledge with the evolving needs of today’s consciousness.</p>
+
+      <p>At the heart of these artistic healing tools are light codes: vibrational patterns and frequencies that resonate with the universal energy. These light codes encapsulate the essence of healing, activation, and alignment, unlocking your soul's highest divine potential.</p>
+
+      <p>The energy imbued in these Mandala Light Codes is intricately connected to the Galactic Federation of Love and Light, a collective of benevolent beings from various star systems, dedicated to the healing and evolution of humanity and the cosmos. This cosmic alliance enhances each mandala's intent, activating your inherent abilities for growth, harmony, and joy.</p>
+
+      <p>By engaging with your unique Mandala Light Code, you not only cultivate your own transformation but also contribute to the collective healing of the world. The inner work you undertake radiates outward, positively affecting those around you. This ripple effect emphasizes the interconnectedness of all beings, showing how personal evolution can catalyze global change.</p>
+
+      <p>Your custom Mandala Light Code will be delivered as high resolution PDF and PNG files, perfect for printing for personal use or integrating into your digital environment. Accompanying your unique Mandala Light Code will be a personalized affirmation, a tool to combat fears or negative thoughts. Detailed instructions on how to use this powerful tool will also be provided with the digital file and affirmation, ensuring your journey is fully supported with your unique Mandala Light Code. Whether you choose to meditate with it on your device or print it for a physical practice, it will support your healing journey with gentle, loving vibrations. Display it on your wall, place it on your altar, set it as your device's lock screen or wallpaper; it serves as a constant visual reminder of your intentions. Your Mandala Light Code is not just a tool; it's a deeply personal and transformative companion on your journey.</p>
+    </div>
+
+    <div class="mlc-form connect" id="request">
+      <h2>Personalized Mandala Light Code Request Form</h2>
+      <p>Thank you for your interest in a custom Mandala Light Code. This form is designed to guide us in designing a piece of art that resonates profoundly with your personal intentions and energetic requirements. Please take your time with each question, reflecting deeply to provide answers that are both authentic and clear. Rest assured, all information you share here is kept in the strictest confidence, accessible only to Kalika Yoga.</p>
+      <p>Please be as detailed as possible in your responses to ensure the perfect Mandala Light Code is tailored for you. Once the Form is submitted, it will direct you to a Stripe payment link.</p>
+      <p>Once payment is received, I will begin the creation of your unique Mandala Light Code.</p>
+
+      <form name="mandala-light-code" method="POST" action="/mandala-light-codes/" data-netlify="true" netlify-honeypot="bot-field" data-pay="{{ stripeLink }}">
+        <input type="hidden" name="form-name" value="mandala-light-code">
+        <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+        <div class="row">
+          <label>First name *<input name="first-name" required autocomplete="given-name"></label>
+          <label>Last name *<input name="last-name" required autocomplete="family-name"></label>
+        </div>
+        <label>Email *<input type="email" name="email" required autocomplete="email"></label>
+        <label class="check"><input type="checkbox" name="newsletter" value="yes"> Sign up for news and updates</label>
+        <label>What are your intentions, goals, and desires in life, mentally, emotionally, and spiritually? *<textarea name="intentions" rows="4" required></textarea></label>
+        <label>What specific changes are you seeking in your life? *<textarea name="changes" rows="3" required></textarea></label>
+        <label>What obstacles or challenges are you currently facing that you wish to overcome? *<textarea name="obstacles" rows="3" required></textarea></label>
+        <label>Which colors are you strongly attracted to or feel energetically aligned with? *<input name="colors-aligned" required></label>
+        <label>Are there any colors you do not resonate with or would prefer not to include? *<input name="colors-avoid" required></label>
+        <fieldset class="choice">
+          <legend>Do you prefer your background color to be white or black? *</legend>
+          <label><input type="radio" name="background" value="White" required> White</label>
+          <label><input type="radio" name="background" value="Black"> Black</label>
+        </fieldset>
+        <label>Is there anything else you’d like me to know about your intentions, preferences, or energy? *<textarea name="anything-else" rows="3" required></textarea></label>
+        <p class="mlc-price">$33 per Mandala Light Code</p>
+        <button class="btn" type="submit">Submit</button>
+        <p class="mlc-status" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</main>
+<script>
+// Sends the request to Netlify Forms (it arrives at hello@kalika.yoga), then opens the Stripe payment page.
+(() => {
+  const form = document.querySelector('form[name="mandala-light-code"]');
+  const status = form.querySelector('.mlc-status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    try {
+      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!r.ok) throw new Error(r.status);
+      const pay = form.dataset.pay;
+      if (pay) { location.href = pay + (pay.includes('?') ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(form.email.value); return; }
+      status.textContent = 'Thank you, your request has been sent.';
+    } catch {
+      status.textContent = 'Something went wrong. Please try again, or email hello@kalika.yoga.';
+      btn.disabled = false;
+    }
+    status.hidden = false;
+  });
+})();
+</script>

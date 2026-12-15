@@ -1,0 +1,23 @@
+---
+layout: base.njk
+permalink: /sound-healing/booking/thanks/
+title: "Book Your Session | Kalika Yoga"
+lightFooter: true
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<main class="connect pad" style="padding-top:9rem;min-height:70vh">
+  <div class="wrap">
+    <span class="eyebrow reveal">Received with gratitude</span>
+    <h1 class="reveal" style="--i:1">{{ "Book Your Session" if site.bookingUrl else "Thank You" }}</h1>
+    {%- if site.bookingUrl %}
+    <p class="reveal" style="--i:2; max-width:36rem; margin-inline:auto">Satya has your details. Choose a time below for your Shamanic Sound Healing session.</p>
+    <div class="booking reveal" style="--i:3">
+      <iframe src="{{ site.bookingUrl }}{{ '&' if '?' in site.bookingUrl else '?' }}gv=true" title="Book your Shamanic Sound Healing session with Satya" loading="lazy"></iframe>
+    </div>
+    <p class="reveal" style="--i:4; margin-top:1.5rem"><a class="btn" href="{{ site.bookingUrl }}" target="_blank" rel="noopener">Open the booking page</a></p>
+    {%- else %}
+    <p class="reveal" style="--i:2; max-width:36rem; margin-inline:auto">Satya has your details and will reach out by email soon to schedule your session.</p>
+    {%- endif %}
+  </div>
+</main>

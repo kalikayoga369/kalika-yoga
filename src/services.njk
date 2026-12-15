@@ -5,53 +5,67 @@ permalink: /services/
 title: "Services | Online Yoga, Mantra & Sound Healing"
 pageType: CollectionPage
 crumb: Services
-schema:
-  "@context": https://schema.org
-  "@type": ItemList
-  name: Mantra Sadhanas
-  itemListElement:
-    - "@type": Service
-      name: 14-Day Mantra Sadhana
-      serviceType: Online mantra meditation Sadhana
-      description: "A guided 14 day practice with a one hour video class and consultation, 3 Vedic Sanskrit mantras, a written guide, audio recordings and support throughout."
-      provider: { "@id": "https://kalika.yoga/#org" }
-      areaServed: Worldwide
-      offers: { "@type": Offer, url: "https://buy.stripe.com/7sYbJ1ghy4i8g1zecO8k80e", availability: "https://schema.org/InStock" }
-    - "@type": Service
-      name: 40-Day Mantra Sadhana
-      serviceType: Online mantra meditation Sadhana
-      description: "A 40 day practice with a one hour video class and consultation on mantra meditation and pranayama, 3 to 6 mantras, a written guide, audio recordings and support throughout."
-      provider: { "@id": "https://kalika.yoga/#org" }
-      areaServed: Worldwide
-      offers: { "@type": Offer, url: "https://buy.stripe.com/eVqcN5ghycOE5mVecO8k80d", availability: "https://schema.org/InStock" }
-    - "@type": Service
-      name: 90-Day Mantra Sadhana
-      serviceType: Online mantra meditation Sadhana
-      description: "A fully guided 90 day practice with a one hour video class and consultation on mantra meditation and pranayama, 3 to 9 mantras, an optional halfway video call, a written guide, audio recordings and support throughout."
-      provider: { "@id": "https://kalika.yoga/#org" }
-      areaServed: Worldwide
-      offers: { "@type": Offer, url: "https://buy.stripe.com/eVq6oH5CU8yo02B0lY8k802", availability: "https://schema.org/InStock" }
 ---
-<main id="top">
+{#- All services on one page. Each card: Learn More (its own page) and Book. -#}
+<main id="top" class="svc">
+  <section class="hero ab-hero">
+    <div class="glyph yantra" style="--src:url(/img/yantra.png)" data-rotate="0.05" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <h1>Services</h1>
+    </div>
+  </section>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="glyph yantra two" style="--src:url(/img/yantra.png)" data-rotate="-0.02" data-speed="0.15" aria-hidden="true"></div>
-  <div class="glyph yantra" style="--src:url(/img/yantra.png)" data-rotate="0.05" data-speed="0.35" aria-hidden="true"></div>
-  <div class="glow" aria-hidden="true"></div>
-  <div class="particles" aria-hidden="true"></div>
-  <div class="hero-inner" data-speed="-0.25">
-    <div class="glyph lotus" style="--src:url(/img/logo.png)" role="img" aria-label="Kalika Yoga lotus with Krim"></div>
-    <h1>Your Mantra Sadhana</h1>
-    <a class="btn light" href="#sadhana">Choose Your Path</a>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
-</section>
+  <section class="svc-main">
+    <div class="wrap svc-grid">
+      <article class="svc-card">
+        <div class="svc-body">
+          <h2>Mantra Sadhana</h2>
+          <p class="svc-meta">14, 40 or 90 days · from $108</p>
+          <p>Sadhana is a spiritual way of life and discipline, anchoring the Divine into all you say, think, feel and do.</p>
+          <div class="svc-btns"><a class="btn ghost" href="/mantra-sadhana/">Learn More</a><a class="btn" href="/mantra-sadhana/#sadhana">Book</a></div>
+        </div>
+      </article>
 
-{% include "sadhana.njk" %}
+      <article class="svc-card">
+        <div class="svc-body">
+          <h2>Abundance Mantra Sadhana</h2>
+          <p class="svc-meta">Suggested donation of $44 · minimum $22</p>
+          <p>An offering of healing and abundance.</p>
+          <div class="svc-btns"><a class="btn ghost" href="/abundance/">Learn More</a><a class="btn" href="https://donate.stripe.com/4gM6oH5CUcOE2aJ5Gi8k807">Donate and Receive</a></div>
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div class="svc-body">
+          <h2>Shamanic Sound Healing</h2>
+          <p class="svc-meta">45 minutes · $130</p>
+          <p>Satya leads you on a journey of sound, helping you release what no longer serves you and call in what you seek.</p>
+          <div class="svc-btns"><a class="btn ghost" href="/sound-healing/">Learn More</a><a class="btn" href="https://buy.stripe.com/00weVd5CUaGw2aJ0lY8k80h">Book</a></div>
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div class="svc-body">
+          <h2>Mandala Light Codes</h2>
+          <p class="svc-meta">$33 each</p>
+          <p>Custom Mandala Light Codes for Metamorphosis.</p>
+          <div class="svc-btns"><a class="btn ghost" href="/mandala-light-codes/">Learn More</a><a class="btn" href="/mandala-light-codes/#request">Book</a></div>
+        </div>
+      </article>
+
+      <article class="svc-card">
+        <div class="svc-body">
+          <h2>Lunar New Year Gathering</h2>
+          <p class="svc-meta">Online · $11</p>
+          <p>An online gathering to call in auspicious energy as the new year begins and the eclipse portal opens.</p>
+          <div class="svc-btns"><a class="btn" href="https://buy.stripe.com/3cIbJ1ghy7uk8z7ecO8k80g">Join the Gathering</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
 {% include "connect.njk" %}
-
-{% include "abundance-popup.njk" %}
 
 </main>

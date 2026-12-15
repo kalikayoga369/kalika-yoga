@@ -14,8 +14,8 @@
     ]
   },
   "services": {
-    "title": "Services | Online Yoga, Mantra & Sound Healing",
-    "description": "Explore online yoga, mantra meditation, Sadhana, and sound healing services to support your spiritual journey with Kalika Yoga.",
+    "title": "Services | Mantra Sadhana, Sound Healing & Light Codes",
+    "description": "Explore all Kalika Yoga services: Mantra Sadhanas, the Abundance Mantra Sadhana, Shamanic Sound Healing, Mandala Light Codes and the Lunar New Year Gathering.",
     "keywords": [
       "online yoga",
       "mantra meditation",
@@ -30,7 +30,10 @@
       "14 day sadhana",
       "pranayama",
       "Sankalpa",
-      "Kalika Yoga"
+      "Kalika Yoga",
+      "Shamanic Sound Healing",
+      "Mandala Light Codes",
+      "Abundance Mantra Sadhana"
     ]
   },
   "about": {
@@ -88,8 +91,8 @@
     "keywords": []
   },
   "abundance": {
-    "title": "The Abundance Mantra Sadhana | Kalika Yoga",
-    "description": "An offering of healing and abundance. So many people are struggling financially right now. This sadhana is offered as a donation so that anyone in need can receive it.",
+    "title": "Abundance Mantra Sadhana | Mantras for Prosperity",
+    "description": "An offering of healing and abundance by donation: three mantras chanted 108 times, a Mandala Light Code and a guide to clear obstacles and call in prosperity.",
     "keywords": [
       "Abundance Mantra Sadhana",
       "abundance mantras",
@@ -99,6 +102,58 @@
       "Hanuman mantra",
       "Mandala Light Code",
       "Kalika Yoga"
+    ]
+  },
+  "mandala": {
+    "title": "Mandala Light Codes | Custom Meditation Mandalas",
+    "description": "Commission a custom Mandala Light Code by Satya at Kalika Yoga to assist you in calling higher divine energy into your life.",
+    "keywords": [
+      "Mandala Light Codes",
+      "custom mandala",
+      "Mandala Light Code",
+      "light codes",
+      "meditation mandala",
+      "drishti",
+      "personalized affirmation",
+      "Kalika Yoga"
+    ]
+  },
+  "soundhealing": {
+    "title": "Shamanic Sound Healing Online | Kalika Yoga",
+    "description": "Satya leads you on a journey of sound, helping you release what no longer serves you and call in what you seek.",
+    "keywords": [
+      "Shamanic Sound Healing",
+      "sound healing",
+      "sound journey",
+      "online sound healing",
+      "chakras",
+      "Kundalini Shakti",
+      "Satya Mataji Padma",
+      "Kalika Yoga"
+    ]
+  },
+  "sadhana": {
+    "title": "Mantra Sadhana | 14, 40 and 90 Day Online Sadhanas",
+    "description": "Choose a 14, 40 or 90 day Mantra Sadhana guided personally by Satya, anchoring the Divine into all you say, think, feel and do through Vedic Sanskrit mantra.",
+    "keywords": [
+      "Mantra Sadhana",
+      "14 day sadhana",
+      "40 day sadhana",
+      "90 day sadhana",
+      "online mantra meditation",
+      "Vedic Sanskrit mantra",
+      "pranayama",
+      "Kalika Yoga"
+    ]
+  },
+  "terms": {
+    "title": "Terms | Kalika Yoga",
+    "description": "Kalika Yoga terms: rescheduling and refunds, and disclaimer. All sessions are final; services are for spiritual self exploration and guidance.",
+    "keywords": [
+      "Kalika Yoga terms",
+      "refund policy",
+      "rescheduling policy",
+      "disclaimer"
     ]
   }
 }
