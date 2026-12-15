@@ -430,3 +430,18 @@ html, html * { cursor: var(--cursor) !important; }
 .mlc-form .choice label { background: var(--sage); }
 .mlc-status { text-align: center; }
 .notice .notice-btn { display: table; margin: 1.1rem auto 0; }
+
+/* ---------- Shamanic Sound Healing ---------- */
+.sh .hero .sub { font: italic 400 clamp(1.3rem, 2.6vw, 1.8rem)/1.3 var(--serif); color: var(--gold); margin: 1rem auto 1.8rem; }
+.sh-main { padding: clamp(40px, 6vw, 70px) 0 clamp(50px, 7vw, 80px); }
+.sh-wrap { max-width: 68rem; }
+.sh-lead { font: 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.5 var(--serif); text-align: center; max-width: 52rem; margin: 0 auto; }
+.sh-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: clamp(2rem, 4vw, 3rem) 0; }
+.sh-photos img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+.sh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.8rem, 4vw, 3.5rem); }
+.sh-grid h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); margin: 0 0 .8rem; }
+.sh-grid h2:not(:first-child) { margin-top: 2rem; }
+.sh-grid p + p { margin-top: .9rem; }
+.sh-book { max-width: 30rem; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; text-align: center; }
+.sh-book h2 { margin: 0; }
+@media (max-width: 760px) { .sh-grid { grid-template-columns: 1fr; } .sh-photos { gap: .5rem; } }

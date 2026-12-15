@@ -87,6 +87,13 @@ collections:
               - { label: "Page title (browser tab and Google)", name: title, widget: string, hint: "Best under 60 characters." }
               - { label: "Google description", name: description, widget: text, hint: "The grey text under the title in Google. Best 120 to 160 characters." }
               - { label: "Keywords", name: keywords, widget: list, required: false, hint: "Separate with commas, e.g. mantra meditation, online yoga" }
+          - label: "Shamanic Sound Healing page"
+            name: soundhealing
+            widget: object
+            fields:
+              - { label: "Page title (browser tab and Google)", name: title, widget: string, hint: "Best under 60 characters." }
+              - { label: "Google description", name: description, widget: text, hint: "The grey text under the title in Google. Best 120 to 160 characters." }
+              - { label: "Keywords", name: keywords, widget: list, required: false, hint: "Separate with commas, e.g. mantra meditation, online yoga" }
           - label: "Reflections (blog list) page"
             name: reflections
             widget: object
