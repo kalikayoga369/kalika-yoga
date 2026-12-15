@@ -70,8 +70,6 @@ h3 { font-size: 1.7rem; }
 @keyframes word { to { opacity: 1; transform: none; filter: none; } }
 .hero p { max-width: 36rem; margin: 1.8rem auto 2.4rem; opacity: 0; animation: word 1.4s var(--ease) 1.4s forwards; }
 .hero .btn { opacity: 0; animation: word 1.4s var(--ease) 1.7s forwards; }
-.scroll-cue { position: absolute; bottom: 28px; left: 50%; translate: -50%; width: 1px; height: 60px; background: linear-gradient(var(--parchment), transparent); animation: cue 2.4s ease-in-out infinite; }
-@keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* ---------- sections ---------- */
 section { position: relative; }
@@ -286,7 +284,7 @@ section { position: relative; }
   .nav .menu-cta a::after { display: none; }
 }
 /* decorative background art never blocks taps or clicks */
-.glyph[aria-hidden="true"], .bg-yantra, .lotus-bg, .glow, .particles, .scroll-cue, .rings { pointer-events: none; }
+.glyph[aria-hidden="true"], .bg-yantra, .lotus-bg, .glow, .particles, .rings { pointer-events: none; }
 .connect .wrap, .portrait .wrap { position: relative; z-index: 1; }
 .mantra-inline { font: italic 500 1.25em/1 var(--serif); color: var(--gold); white-space: nowrap; }
 
@@ -493,3 +491,18 @@ html, html * { cursor: var(--cursor) !important; }
 .lny-date { font: 500 clamp(1.5rem, 2.6vw, 1.9rem)/1.2 var(--serif); color: var(--plum); }
 .lny-link { margin-top: 2.4rem; font-style: italic; }
 .lny-cta { margin-top: 1.4rem; }
+
+/* Kali Mantra Sadhana page (/kali/): same layout as the Abundance page, plus the email form */
+.kali-form { display: grid; gap: 1rem; margin: 1.6rem 0 1.4rem; }
+.kali-form label { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+.kali-form input { width: 100%; margin-top: .4rem; padding: 1rem 1.2rem; font: inherit; letter-spacing: normal; text-transform: none; color: var(--teal); background: var(--parchment); border: 1px solid transparent; border-radius: 14px; }
+.kali-form input:focus { outline: none; border-color: var(--teal); background: #fff; }
+/* phones and tablets: all Kali text centred */
+@media (max-width: 860px) {
+  .kali .ab-text, .kali .ab-box, .kali .ab-deeper, .kali-form label { text-align: center; }
+  .kali .ab-list li { padding-left: 0; }
+  .kali .ab-list li::before { position: static; margin-right: .45em; }
+}
+/* gold Kali Yantra in the open space beside the list (computers only; phones skip it to save space) */
+.kali-yantra { display: block; width: min(100%, 380px); height: auto; margin: 2.4rem auto 0; }
+@media (max-width: 860px) { .kali-yantra { display: none; } }

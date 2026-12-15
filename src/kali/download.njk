@@ -1,0 +1,77 @@
+---
+layout: base.njk
+permalink: /kali/download/
+title: "Your Kali Mantra Sadhana | Kalika Yoga"
+description: "Your private download page."
+lightFooter: true
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{#- Private download page. Files are listed by /api/kali/access (netlify/functions).
+    Only pressing a Download button counts as a download; opening the page does not. -#}
+<main class="connect pad ab-download" style="padding-top:9rem;min-height:70vh">
+  <div class="lotus-bg" data-rotate="0.03" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="ab-logo" src="/img/logo.png" alt="Kalika Yoga lotus logo with the Bija mantra Krim" width="84" height="84">
+    <h1>Kali Mantra Sadhana</h1>
+    <p class="ab-thanks">Congratulations, you have taken a sacred step toward Kali Ma and your dharma. May Kali Ma protect you on your journey.</p>
+
+    <ul class="ab-points">
+      <li>Open this link on the device you want to listen on (phone, tablet or computer). Each recording can only be downloaded once.</li>
+      <li>Download in a place with good WiFi or phone signal, so the download doesn't get interrupted.</li>
+      <li>This link works for 6 hours.</li>
+      <li>If you need assistance or have issues downloading, email <a href="mailto:hello@kalika.yoga">hello@kalika.yoga</a>.</li>
+    </ul>
+
+    <p class="ab-status" id="ab-status" role="status">Preparing your files…</p>
+    <ul class="ab-files" id="ab-files" hidden></ul>
+  </div>
+</main>
+
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const status = document.getElementById('ab-status');
+  const list = document.getElementById('ab-files');
+  const msg = {
+    used: 'That file has already been downloaded.',
+    expired: 'This link has expired.',
+    invalid: 'This link is not valid.',
+    error: 'Something went wrong. Please try again in a moment.',
+  };
+  const help = ' If you need assistance, email <a href="mailto:hello@kalika.yoga">hello@kalika.yoga</a>.';
+
+  async function load() {
+    const p = 't=' + encodeURIComponent(q.get('t') || '');
+    let d;
+    try { d = await (await fetch('/api/kali/access?' + p, { cache: 'no-store' })).json(); }
+    catch { d = { status: 'error' }; }
+    // sample view for checking the design on preview copies only (never on kalika.yoga)
+    if (q.get('sample') && location.hostname.includes('deploy-preview')) d = { status: 'ok', token: 'sample', files: [
+      'Om Krim Kalikaye Namaha.m4a', 'Kali Mantra Pronunciation.m4a', 'Kali Yantra.png',
+      'Kali Yantra (no background).png', 'Kali Mantra Sadhana Guide.pdf'
+    ].map((name, i) => ({ key: 's' + i, name, downloaded: i === 0 })) };
+    if (d.status !== 'ok') { status.innerHTML = (msg[d.status] || msg.invalid) + help; return; }
+
+    // after a download, keep the token in the address so the page still works if reloaded
+    if (!q.get('t') && !q.get('sample')) history.replaceState(null, '', '?t=' + encodeURIComponent(d.token));
+    status.innerHTML = q.get('e') && msg[q.get('e')] ? msg[q.get('e')] + help : '';
+    status.hidden = !status.innerHTML;
+    list.innerHTML = d.files.map(f => `
+      <li>
+        <span>${f.name}</span>
+        <form method="POST" action="/api/kali/download">
+          <input type="hidden" name="t" value="${d.token}"><input type="hidden" name="f" value="${f.key}">
+          <button class="btn" ${f.downloaded ? 'disabled' : ''}>${f.downloaded ? 'Downloaded' : 'Download'}</button>
+        </form>
+      </li>`).join('');
+    list.hidden = false;
+    // once pressed, show it as downloaded (the file itself opens or saves without leaving this page)
+    list.querySelectorAll('form').forEach(form => form.addEventListener('submit', () => {
+      const b = form.querySelector('button');
+      setTimeout(() => { b.disabled = true; b.textContent = 'Downloaded'; }, 50);
+    }));
+  }
+  load();
+})();
+</script>
