@@ -9,6 +9,7 @@ const SUBJECT = "Your Kali Mantra Sadhana";
 const THANKS = "Congratulations, you have taken a sacred step toward Kali Ma and your dharma. May Kali Ma protect you on your journey.";
 const BUTTON = "Download Your Files";
 const SIGNOFF = "With love, Satya";
+const NEWS = "You'll also hear from Kalika Yoga with new offerings and spiritual insights. You can unsubscribe from any email at any time."; // approved by the owner 2026-12-15
 const POINTS = [
   "Open this link on the device you want to listen on (phone, tablet or computer). Each recording can only be downloaded once.",
   "Download in a place with good WiFi or phone signal, so the download doesn't get interrupted.",
@@ -44,11 +45,12 @@ export function emailParts(token) {
 ${POINTS.map(p => `<p style="margin:0 0 10px;">✦&nbsp; ${esc(p).replace("hello@kalika.yoga", '<a href="mailto:hello@kalika.yoga" style="color:#002E2D;">hello@kalika.yoga</a>')}</p>`).join("")}
 </td></tr></table>
 </td></tr>
+<tr><td style="padding:0 32px 20px;font:300 14px/1.6 ${sans};color:#002E2D;text-align:center;">${esc(NEWS)}</td></tr>
 <tr><td align="center" style="padding:0 32px 36px;font:italic 500 22px/1.3 ${serif};color:#002E2D;">${SIGNOFF}</td></tr>
 </table>
 <p style="margin:20px 0 0;font:300 12px/1.6 ${sans};color:#002E2D;">If the button doesn't open, copy this link into your browser:<br><a href="${link}" style="color:#002E2D;word-break:break-all;">${link}</a></p>
 </td></tr></table></body></html>`;
-  const text = `${THANKS}\n\n${BUTTON}: ${link}\n\n${POINTS.map(p => `* ${p}`).join("\n")}\n\n${SIGNOFF}\n`;
+  const text = `${THANKS}\n\n${BUTTON}: ${link}\n\n${POINTS.map(p => `* ${p}`).join("\n")}\n\n${NEWS}\n\n${SIGNOFF}\n`;
   return { subject: SUBJECT, html, text };
 }
 
