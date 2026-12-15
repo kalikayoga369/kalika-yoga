@@ -94,7 +94,7 @@ section { position: relative; }
 /* Sacred sound — sticky AUM */
 .sound { background: var(--charcoal); color: var(--parchment); height: 260vh; }
 .sound .stick { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
-.sound .om { position: absolute; width: min(46vw, 46vh); aspect-ratio: 1080 / 920; background: linear-gradient(135deg, #f3dfa8, var(--gold), #7d1d5f); -webkit-mask: url(/img/om.svg) center / contain no-repeat; mask: url(/img/om.svg) center / contain no-repeat; transform: scale(calc(.4 + var(--pr, 0) * 1.4)) rotate(calc(var(--pr, 0) * 40deg)); opacity: calc(1 - var(--pr, 0) * .85); }
+.sound .om { position: absolute; width: min(46vw, 46vh); aspect-ratio: 1080 / 920; background: url(/img/om-art.webp) center / contain no-repeat; /* the owner's own Om artwork and colours */ transform: scale(calc(.4 + var(--pr, 0) * 1.4)) rotate(calc(var(--pr, 0) * 40deg)); opacity: calc(1 - var(--pr, 0) * .85); }
 .sound .rings span { position: absolute; left: 50%; top: 50%; width: 30vmin; aspect-ratio: 1; border: 1px solid rgb(217 181 106 / .5); border-radius: 50%; translate: -50% -50%; animation: ring 6s linear infinite; animation-delay: calc(var(--i) * -1.5s); }
 @keyframes ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(4); opacity: 0; } }
 .sound .copy { position: relative; max-width: 40rem; padding: 0 16px; opacity: clamp(0, calc(var(--pr, 0) * 3 - .9), 1); transform: translateY(calc((1 - var(--pr, 0)) * 80px)); }
@@ -371,6 +371,7 @@ html, html * { cursor: var(--cursor) !important; }
 .ab-mantras li { font-weight: 500; color: var(--plum); }
 .ab-box { background: var(--sage); border-radius: 24px; padding: clamp(1.6rem, 3vw, 2.4rem); }
 .ab-price { font: 500 clamp(1.6rem, 2.6vw, 2rem)/1.2 var(--serif); color: var(--plum); margin: 1.4rem 0 1rem; }
+.ab-price span { display: block; font: 400 1rem/1.4 var(--sans); color: var(--teal); margin-top: .35rem; }
 .ab-donate { width: 100%; text-align: center; }
 .ab-text { grid-column: 1; grid-row: 1; }
 .ab-box { grid-column: 2; grid-row: 1 / span 2; }
@@ -408,3 +409,22 @@ html, html * { cursor: var(--cursor) !important; }
 .ab-files .btn { padding: .8em 1.5em; }
 .ab-files .btn:disabled { background: var(--sage); border-color: var(--sage); color: var(--teal); opacity: .8; transform: none; }
 @media (max-width: 520px) { .ab-files li { flex-direction: column; align-items: stretch; text-align: center; } }
+
+/* ---------- Mandala Light Codes (one sage section, faint mandala behind the text) ---------- */
+.mlc { position: relative; background: var(--sage); overflow: hidden; padding: clamp(130px, 14vw, 170px) 0 clamp(60px, 8vw, 100px); }
+.mlc-bg { position: absolute; left: 50%; top: 60px; width: min(1200px, 150vw); aspect-ratio: 1; translate: -50% 0; background: url(/img/mandala-light-code.webp) center / contain no-repeat; opacity: .14; pointer-events: none; }
+.mlc-wrap { position: relative; z-index: 1; max-width: 62rem; text-align: center; }
+.mlc h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); }
+.mlc-sub { font: italic 400 clamp(1.3rem, 2.6vw, 1.8rem)/1.3 var(--serif); color: var(--plum); margin: .8rem auto 1.2rem; }
+.mlc-price { font: 500 clamp(1.5rem, 2.4vw, 1.9rem)/1.2 var(--serif); color: var(--plum); margin-bottom: 1.4rem; }
+.mlc-text { text-align: left; font-size: 1.08rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.mlc-text p + p { margin-top: 1.1rem; }
+.mlc-form { text-align: left; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.6rem, 4vw, 2.8rem); background: rgb(255 247 222 / .78); border-radius: 28px; overflow: visible; }
+.mlc-form h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); text-align: center; margin-bottom: 1.2rem; }
+.mlc-form > p + p { margin-top: .9rem; }
+.mlc-form form { max-width: none; }
+.mlc-form label { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 400; }
+.mlc-form .choice legend { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.mlc-form input, .mlc-form textarea { background: #fff; }
+.mlc-form .choice label { background: var(--sage); }
+.mlc-status { text-align: center; }

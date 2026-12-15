@@ -23,7 +23,8 @@ With unwavering devotion to the Divine Mother, Satya holds sacred space for you 
 - [About](https://kalika.yoga/about/): the story of Satya Mataji Padma, mystic, yoga teacher and shamanic sound healer.
 - [Connect](https://kalika.yoga/consultation/): contact form for a complimentary consultation and personalized Mantra Meditation and Yoga Sadhana practices online, worldwide.
 - [Reflections (blog)](https://kalika.yoga/reflections/): articles on mantra, sadhana and devotional yoga.
-- [Abundance Mantra Sadhana](https://kalika.yoga/abundance/): An offering of healing and abundance. Minimum donation of $22. Three mantra recordings, each chanted 108 times, a recording of the meanings and pronunciation of all three mantras, a Mandala Light Code and a written guide.
+- [Abundance Mantra Sadhana](https://kalika.yoga/abundance/): An offering of healing and abundance. Suggested donation of $44. Minimum donation of $22. Three mantra recordings, each chanted 108 times, a recording of the meanings and pronunciation of all three mantras, a Mandala Light Code and a written guide.
+- [Mandala Light Codes](https://kalika.yoga/mandala-light-codes/): Custom Mandala Light Codes for Metamorphosis, $33 each, delivered as high resolution PDF and PNG files with a personalized affirmation and instructions.
 - Contact: Hello@kalika.yoga
 
 ## Mantra Sadhanas
