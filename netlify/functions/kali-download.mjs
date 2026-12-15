@@ -26,8 +26,36 @@ export default async req => {
     console.error("kali download failed", key, err);
     return back(token, "error");
   }
+
+  // Images: GitHub would open these as a web page, so the site hands the file over itself,
+  // marked as a download. The visitor stays on the download page and the image saves to the device.
+  const file = FILES.find(f => f.key === key);
+  let image = null;
+  if (/\.png$/i.test(file.name)) {
+    try {
+      const res = await fetch(link);
+      if (!res.ok) throw new Error(`image fetch ${res.status}`);
+      image = await res.arrayBuffer();
+    } catch (err) {
+      console.error("kali image download failed", key, err);
+      return back(token, "error");
+    }
+  }
+
   rec.downloads = { ...rec.downloads, [key]: new Date().toISOString() };
   await db.setJSON(`t/${token}`, rec);
+
+  if (image) {
+    return new Response(image, {
+      status: 200,
+      headers: {
+        "content-type": "application/octet-stream",
+        "content-disposition": `attachment; filename="${file.name.replace(/"/g, "")}"; filename*=UTF-8''${encodeURIComponent(file.name)}`,
+        "content-length": String(image.byteLength),
+        "cache-control": "no-store",
+      },
+    });
+  }
   return new Response(null, { status: 303, headers: { location: link, "cache-control": "no-store" } });
 };
 
