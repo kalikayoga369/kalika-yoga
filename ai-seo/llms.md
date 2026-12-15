@@ -27,6 +27,7 @@ With unwavering devotion to the Divine Mother, Satya holds sacred space for you 
 - [Abundance Mantra Sadhana](https://kalika.yoga/abundance/): An offering of healing and abundance. Suggested donation of $44. Minimum donation of $22. Three mantra recordings, each chanted 108 times, a recording of the meanings and pronunciation of all three mantras, a Mandala Light Code and a written guide.
 - [Mandala Light Codes](https://kalika.yoga/mandala-light-codes/): Custom Mandala Light Codes for Metamorphosis, $33 each, delivered as high resolution PDF and PNG files with a personalized affirmation and instructions.
 - [Shamanic Sound Healing](https://kalika.yoga/sound-healing/): 45 minute sessions on a voice only Google Meet call, $130, using crystals, pranic healing, musical instruments and voice.
+- [Lunar New Year Gathering](https://kalika.yoga/lunar-new-year-gathering/): an online gathering on February 7, 2027, offered at two times for all time zones, $11, with shamanic sound healing and kirtan on Google Meet.
 - [Terms](https://kalika.yoga/terms/): rescheduling and refunds (all sessions are final, $30 rescheduling fee for a missed appointment) and disclaimer.
 - Contact: Hello@kalika.yoga
 
