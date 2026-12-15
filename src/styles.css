@@ -156,7 +156,7 @@ section { position: relative; }
 
 /* ---------- footer (main pages: teal + parchment) ---------- */
 .site-footer { background: var(--teal); color: var(--parchment); padding: 80px 0 40px; font-size: .95rem; }
-.site-footer .grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 2.5rem; }
+.site-footer .grid { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1fr 1fr; gap: 2.2rem; }
 .site-footer h4 { font: 500 .75rem var(--sans); letter-spacing: .25em; text-transform: uppercase; margin-bottom: 1rem; opacity: .7; }
 .site-footer ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
 .site-footer a { text-decoration: none; opacity: .9; }
@@ -460,3 +460,4 @@ html, html * { cursor: var(--cursor) !important; }
 .svc-body > p:not(.svc-meta) { flex: 1; }
 .svc-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.4rem; }
 .svc-btns .btn { padding: .85em 1.5em; }
+.site-footer .base-links { display: inline-flex; gap: 1.4rem; flex-wrap: wrap; }
