@@ -19,7 +19,8 @@ With unwavering devotion to the Divine Mother, Satya holds sacred space for you 
 
 ## Key pages
 - [Home](https://kalika.yoga/): overview of mantra, the Mantra Sadhanas and how to enroll.
-- [Services](https://kalika.yoga/services/): online yoga, mantra meditation, Sadhana, and sound healing services: the 14, 40 and 90 Day Mantra Sadhanas with booking links and how to enroll.
+- [Services](https://kalika.yoga/services/): all services on one page, each with a booking link: Mantra Sadhanas, the Abundance Mantra Sadhana, Shamanic Sound Healing, Mandala Light Codes and the Lunar New Year Gathering.
+- [Mantra Sadhana](https://kalika.yoga/mantra-sadhana/): the 14, 40 and 90 Day Mantra Sadhanas with booking links and how to enroll.
 - [About](https://kalika.yoga/about/): the story of Satya Mataji Padma, mystic, yoga teacher and shamanic sound healer.
 - [Connect](https://kalika.yoga/consultation/): contact form for a complimentary consultation and personalized Mantra Meditation and Yoga Sadhana practices online, worldwide.
 - [Reflections (blog)](https://kalika.yoga/reflections/): articles on mantra, sadhana and devotional yoga.
@@ -29,9 +30,9 @@ With unwavering devotion to the Divine Mother, Satya holds sacred space for you 
 - Contact: Hello@kalika.yoga
 
 ## Mantra Sadhanas
-- [14-Day Mantra Sadhana](https://kalika.yoga/services/): one hour video class and consultation on mantra meditation, 3 mantras, written guide, audio recordings, support throughout the 14 days. Ideal for beginners or seasoned practitioners seeking a shorter guided practice.
-- [40-Day Mantra Sadhana](https://kalika.yoga/services/): one hour video class and consultation on mantra meditation and pranayama, 3 to 6 mantras, written guide, audio recordings, support throughout the 40 days. Suits beginners and seasoned practitioners.
-- [90-Day Mantra Sadhana](https://kalika.yoga/services/): one hour video class and consultation on mantra meditation and pranayama, 3 to 9 mantras, optional 45 minute video call at the halfway point, written guide, audio recordings, support throughout the 90 days.
+- [14-Day Mantra Sadhana](https://kalika.yoga/mantra-sadhana/): one hour video class and consultation on mantra meditation, 3 mantras, written guide, audio recordings, support throughout the 14 days. Ideal for beginners or seasoned practitioners seeking a shorter guided practice.
+- [40-Day Mantra Sadhana](https://kalika.yoga/mantra-sadhana/): one hour video class and consultation on mantra meditation and pranayama, 3 to 6 mantras, written guide, audio recordings, support throughout the 40 days. Suits beginners and seasoned practitioners.
+- [90-Day Mantra Sadhana](https://kalika.yoga/mantra-sadhana/): one hour video class and consultation on mantra meditation and pranayama, 3 to 9 mantras, optional 45 minute video call at the halfway point, written guide, audio recordings, support throughout the 90 days.
 
 ## How to enroll
 1. Choose your path: select 14, 40 or 90 days and complete payment.
