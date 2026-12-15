@@ -32,6 +32,7 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 ## Rules
 - Every "Kalika Yoga" on HTML pages automatically gets ™ (transform in `eleventy.config.js`); don't add it by hand.
 - Brand colors: teal #002E2D, charcoal #1C1D20, plum #2E002A, sage #C5D0AE, parchment #FFF7DE, gold #D9B56A. Fonts: Cormorant Garamond + Jost.
+- Emails sent to customers (netlify/lib/*-email.mjs): parchment page, light sage card, parchment boxes, dark teal #002E2D for all text and the button (button text parchment). No gold or yellow. The logo stays as it is. Apply this to every future email.
 - Keep the giving-back statement (8% Treegens, 1.5% carbon removal via Stripe Climate) in the footer and the Sadhana section.
 - Never reword the owner's text, and don't add new headings or labels without asking. The offerings are "Sadhanas", never "programs".
 - The About text in `src/about.njk` (five paragraphs, from "Satya Mataji Padma is a mystic…" to "…blossom throughout the world.") is the owner's own wording, given on 2026-12-06. Never reword, shorten, split or reorder it; use it word for word anywhere else it appears (e.g. `ai-seo/llms.md`).
