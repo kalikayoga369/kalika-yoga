@@ -475,3 +475,21 @@ html, html * { cursor: var(--cursor) !important; }
 .lost-btns { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 .btn.ghost.light-ghost { color: var(--parchment); border-color: var(--parchment); }
 .btn.ghost.light-ghost:hover { background: var(--parchment); color: var(--teal); }
+
+/* phones: main body text centred on the Abundance and Shamanic Sound Healing pages */
+@media (max-width: 760px) {
+  .ab-text { text-align: center; }
+  .ab-text .ab-list li { padding-left: 0; }
+  .ab-text .ab-list li::before { position: static; margin-right: .5rem; }
+  .sh-grid { text-align: center; }
+}
+
+/* Lunar New Year Gathering page */
+.lny-wrap { max-width: 64rem; text-align: center; }
+.lny-wrap h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); margin: 2.4rem 0 .8rem; }
+.lny-wrap p { font-size: 1.08rem; }
+.lny-details { text-align: center; }
+.lny-details p + p { margin-top: .5rem; }
+.lny-date { font: 500 clamp(1.5rem, 2.6vw, 1.9rem)/1.2 var(--serif); color: var(--plum); }
+.lny-link { margin-top: 2.4rem; font-style: italic; }
+.lny-cta { margin-top: 1.4rem; }
