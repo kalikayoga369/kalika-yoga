@@ -146,11 +146,14 @@
       "Kalika Yoga"
     ]
   },
-  "disclaimer": {
-    "title": "Disclaimer | Kalika Yoga",
-    "description": "Kalika Yoga services are for spiritual self-exploration and guidance and are not a substitute for medical, legal or financial advice.",
+  "terms": {
+    "title": "Terms | Kalika Yoga",
+    "description": "Kalika Yoga terms: rescheduling and refunds, and disclaimer. All sessions are final; services are for spiritual self exploration and guidance.",
     "keywords": [
-      "Kalika Yoga disclaimer"
+      "Kalika Yoga terms",
+      "refund policy",
+      "rescheduling policy",
+      "disclaimer"
     ]
   }
 }
