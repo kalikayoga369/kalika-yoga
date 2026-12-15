@@ -22,7 +22,8 @@ export function emailParts(token) {
   const link = `${SITE}/kali/download/?t=${encodeURIComponent(token)}`;
   const serif = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
   const sans = "Jost, 'Helvetica Neue', Arial, sans-serif";
-  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;500&display=swap" rel="stylesheet"></head>
 <body style="margin:0;background:#FFF7DE;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF7DE;"><tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#C5D0AE;border-radius:24px;">
