@@ -416,8 +416,9 @@ html, html * { cursor: var(--cursor) !important; }
 .mlc-wrap { position: relative; z-index: 1; max-width: 62rem; text-align: center; }
 .mlc h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); }
 .mlc-sub { font: italic 400 clamp(1.3rem, 2.6vw, 1.8rem)/1.3 var(--serif); color: var(--plum); margin: .8rem auto 1.2rem; }
-.mlc-price { font: 500 clamp(1.5rem, 2.4vw, 1.9rem)/1.2 var(--serif); color: var(--plum); margin-bottom: 1.4rem; }
-.mlc-text { text-align: left; font-size: 1.08rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.mlc-price { font: 500 clamp(1.6rem, 2.6vw, 2.1rem)/1.2 var(--serif); color: var(--plum); margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
+.mlc-price + .mlc-form { margin-top: 1.2rem; }
+.mlc-text { text-align: center; font-size: 1.08rem; margin-top: clamp(2rem, 4vw, 3rem); }
 .mlc-text p + p { margin-top: 1.1rem; }
 .mlc-form { text-align: left; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.6rem, 4vw, 2.8rem); background: rgb(255 247 222 / .78); border-radius: 28px; overflow: visible; }
 .mlc-form h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); text-align: center; margin-bottom: 1.2rem; }
