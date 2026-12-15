@@ -453,7 +453,7 @@ html, html * { cursor: var(--cursor) !important; }
 .svc-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -34px rgb(0 46 45 / .45); }
 .svc-card > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .svc-card > img.svc-mandala { object-fit: contain; background: var(--sage); padding: 1rem; }
-.svc-body { display: flex; flex-direction: column; flex: 1; padding: 1.6rem 1.6rem 1.8rem; text-align: center; }
+.svc-body { display: flex; flex-direction: column; flex: 1; padding: 2.2rem 1.8rem 2rem; text-align: center; }
 .svc-body h2 { font-size: clamp(1.6rem, 2.4vw, 2rem); margin: 0; }
 .svc-meta { font: 500 .8rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--plum); margin: .5rem 0 .9rem; }
 .svc-body > p:not(.svc-meta) { flex: 1; }
