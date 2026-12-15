@@ -485,7 +485,7 @@ html, html * { cursor: var(--cursor) !important; }
 }
 
 /* Lunar New Year Gathering page */
-.lny-wrap { max-width: 46rem; text-align: center; }
+.lny-wrap { max-width: 64rem; text-align: center; }
 .lny-wrap h2 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); margin: 2.4rem 0 .8rem; }
 .lny-wrap p { font-size: 1.08rem; }
 .lny-details { text-align: center; }
