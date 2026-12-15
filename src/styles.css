@@ -466,3 +466,12 @@ html, html * { cursor: var(--cursor) !important; }
 .legal-wrap h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 2.4rem 0 .8rem; }
 .legal-wrap h3 { font: 500 1rem/1.4 var(--sans); margin: 1.4rem 0 .3rem; }
 .legal-wrap p + p { margin-top: .8rem; }
+
+/* ---------- 404 ---------- */
+.lost-hero { min-height: 100svh; }
+.lost-hero .hero-inner { padding: 140px 16px 90px; max-width: 44rem; margin: 0 auto; }
+.lost-code { font: 400 clamp(4rem, 12vw, 8rem)/1 var(--serif); color: var(--gold); opacity: .85; }
+.lost-text { color: var(--parchment); font-size: 1.12rem; line-height: 1.7; margin: 1.2rem auto 2.2rem; }
+.lost-btns { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn.ghost.light-ghost { color: var(--parchment); border-color: var(--parchment); }
+.btn.ghost.light-ghost:hover { background: var(--parchment); color: var(--teal); }
