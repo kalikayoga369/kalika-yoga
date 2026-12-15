@@ -20,7 +20,7 @@ export const FILES = [
   { key: "guide", name: "Kali Mantra Sadhana Guide.pdf" },
 ];
 
-export const store = () => getStore({ name: "kali", consistency: "strong" });
+export const store = (consistency = "strong") => getStore({ name: "kali", consistency });
 
 export const expiresAt = rec => new Date(new Date(rec.created).getTime() + HOURS * 3600e3);
 export const isExpired = rec => Date.now() > expiresAt(rec).getTime();

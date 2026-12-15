@@ -18,7 +18,7 @@ export const handler = async event => {
   const email = String(payload.data?.email || payload.email || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return done("no valid email");
 
-  const db = store();
+  const db = store("eventual"); // form events can only use the default ("eventual") reads
   // If the same address asks again while its link still works, send that same link again,
   // but never more than once every 10 minutes (so nobody can flood someone's inbox).
   const prev = await db.get(`e/${email}`, { type: "json" });
