@@ -475,3 +475,11 @@ html, html * { cursor: var(--cursor) !important; }
 .lost-btns { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 .btn.ghost.light-ghost { color: var(--parchment); border-color: var(--parchment); }
 .btn.ghost.light-ghost:hover { background: var(--parchment); color: var(--teal); }
+
+/* phones: main body text centred on the Abundance and Shamanic Sound Healing pages */
+@media (max-width: 760px) {
+  .ab-text { text-align: center; }
+  .ab-text .ab-list li { padding-left: 0; }
+  .ab-text .ab-list li::before { position: static; margin-right: .5rem; }
+  .sh-grid { text-align: center; }
+}
