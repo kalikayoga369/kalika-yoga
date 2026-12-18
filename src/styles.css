@@ -40,7 +40,8 @@ h3 { font-size: 1.7rem; }
 .nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
 .nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
 .menu-btn { display: none; background: none; border: 0; color: var(--teal); font: 500 .8rem var(--sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; padding: .5rem; }
-@media (max-width: 860px) {
+/* the "Menu" button is used on phones and smaller laptops, so the row of links never gets squashed */
+@media (max-width: 1180px) {
   .menu-btn { display: block; }
   .nav .btn { display: none; }
   .nav ul { position: fixed; inset: 74px 0 auto; flex-direction: column; gap: 0; background: var(--parchment); padding: 1rem 16px 2rem; clip-path: inset(0 0 100% 0); transition: clip-path .6s var(--ease); }
@@ -278,7 +279,7 @@ section { position: relative; }
 
 /* mobile menu: Free Consultation link (desktop shows the button instead) */
 .nav .menu-cta { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .nav .menu-cta { display: block; padding-top: 1.2rem; }
   .nav .menu-cta a { display: block; text-align: center; padding: 1rem; border: 0; border-radius: 999px; background: var(--teal); color: var(--parchment); font-size: .85rem; letter-spacing: .2em; }
   .nav .menu-cta a::after { display: none; }
@@ -415,11 +416,14 @@ html, html * { cursor: var(--cursor) !important; }
 .mlc h1 { font-size: clamp(2.6rem, 6.5vw, 5rem); }
 .mlc-sub { font: italic 400 clamp(1.3rem, 2.6vw, 1.8rem)/1.3 var(--serif); color: var(--plum); margin: .8rem auto 1.2rem; }
 .mlc-price { text-align: center; font-size: .95rem; color: var(--plum); margin: .4rem 0 -.2rem; }
-.mlc-text { text-align: center; font-size: 1.08rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.mlc-text { text-align: center; font-size: 1.2rem; font-weight: 400; line-height: 1.75; margin-top: clamp(2rem, 4vw, 3rem); }
 .mlc-text p + p { margin-top: 1.1rem; }
 .mlc-form { text-align: left; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.6rem, 4vw, 2.8rem); background: rgb(255 247 222 / .78); border-radius: 28px; overflow: visible; }
 .mlc-form h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); text-align: center; margin-bottom: 1.2rem; }
 .mlc-form > p + p { margin-top: .9rem; }
+/* easier to read: a little bigger and bolder (same Jost font) */
+.mlc-form > p:not(.mlc-price):not(.mlc-status), .mlc-form .choice legend { font-size: 1.2rem; font-weight: 400; line-height: 1.75; }
+.mlc-form label { font-size: 1.1rem; }
 .mlc-form form { max-width: none; }
 .mlc-form label { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 400; }
 .mlc-form .choice legend { text-transform: none; letter-spacing: 0; font-size: 1rem; }
@@ -524,3 +528,6 @@ html, html * { cursor: var(--cursor) !important; }
 .ab-hero.svc-hero .hero-inner { padding: 120px 16px 80px; }
 .ab-hero.svc-hero h1 { font-size: clamp(2.8rem, 8vw, 6.6rem); }
 .ab-hero.svc-hero .yantra { width: min(130vmin, 1100px); }
+
+/* Testimonials menu link: the section starts below the fixed header */
+#testimonials { scroll-margin-top: 74px; }
