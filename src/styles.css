@@ -518,3 +518,9 @@ html, html * { cursor: var(--cursor) !important; }
 /* blog cover shown exactly as supplied (posts with imagePlain: true) */
 .article .cover-plain { margin-bottom: 3rem; }
 .article .cover-plain img { display: block; width: 100%; height: auto; }
+
+/* Services banner: full-size like the Mantra Sadhana page, with the gold logo; keeps its single yantra */
+.ab-hero.svc-hero { min-height: 100svh; }
+.ab-hero.svc-hero .hero-inner { padding: 120px 16px 80px; }
+.ab-hero.svc-hero h1 { font-size: clamp(2.8rem, 8vw, 6.6rem); }
+.ab-hero.svc-hero .yantra { width: min(130vmin, 1100px); }
