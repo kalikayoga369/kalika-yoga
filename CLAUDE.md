@@ -6,7 +6,7 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Cloudflare (W
 - Code: GitHub `kalikayoga369/kalika-yoga` (originally forked from JimiCohen/kalika-yoga; the owner's repo is now the source of truth).
 - Hosting: Netlify site `kalika-yoga-d5u1` on the owner's Netlify team, with `kalika.yoga` as primary domain and `www.kalika.yoga` redirecting to it. HTTPS is automatic. The site must stay **public** (Netlify visibility setting).
 - Domain: registered at Porkbun in the owner's account; its DNS already points to Netlify, so leave Porkbun alone unless Netlify asks for changes.
-- Forms: the five forms post to `/api/form` (worker/index.mjs). Each entry is saved in the D1 database `kalika-yoga` (table `entries`) and emailed to hello@kalika.yoga through Cloudflare email sending. The Kali form also emails the visitor their download link.
+- Forms: the five forms post to `/api/form` (worker/index.mjs). Each entry is saved in the D1 database `kalika-yoga` (table `entries`) and emailed to hello@kalika.yoga from the hello@kalika.yoga inbox itself (SMTP, worker/mail.mjs). The Kali form also emails the visitor their download link.
 - Customer emails (Abundance and Kali downloads) are sent from the hello@kalika.yoga Porkbun inbox over SMTP (worker/mail.mjs). Download links and once-only download records live in D1 (table `records`, worker/store.mjs). Secrets in Cloudflare: STRIPE_WEBHOOK_SECRET, SMTP_PASSWORD, GITHUB_FILES_TOKEN, GITHUB_CLIENT_SECRET.
 - Stripe webhook for Abundance: https://kalika.yoga/api/abundance/stripe-webhook
 - Blog editor (`/admin`): Decap CMS saving to `kalikayoga369/kalika-yoga`; login runs on the site itself (`/oauth/auth`, worker/index.mjs) with a GitHub OAuth app.

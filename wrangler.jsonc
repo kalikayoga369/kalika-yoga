@@ -16,17 +16,11 @@
   },
   "d1_databases": [
     // Download links and form entries (worker/schema.sql).
-    { "binding": "DB", "database_name": "kalika-yoga" }
-  ],
-  "send_email": [
-    // Form emails can only ever go to the owner's own inbox.
-    { "name": "EMAIL", "destination_address": "hello@kalika.yoga" }
+    { "binding": "DB", "database_name": "kalika-yoga", "database_id": "b4d17beb-2c70-487f-91d7-530be47656cc" }
   ],
   "vars": {
-    "FORM_FROM": "forms@kalika.yoga",
-    "FORM_TO": "hello@kalika.yoga",
     // Only this Stripe payment link sends the Abundance files.
-    "ABUNDANCE_PAYMENT_LINK_ID": "",
+    "ABUNDANCE_PAYMENT_LINK_ID": "plink_1UhO8fEDhReZiLDfJ3SfVFWa",
     // Public ID of the blog editor's GitHub login app.
     "GITHUB_CLIENT_ID": ""
   },
