@@ -1,6 +1,6 @@
 // Called by the Kali download page to see which files are still available.
 // Opening the page (or an email program scanning the link) never counts as a download.
-import { store, FILES, expiresAt, isExpired, json } from "../lib/kali.mjs";
+import { store, FILES, expiresAt, isExpired, json } from "./kali.mjs";
 
 export default async req => {
   const token = new URL(req.url).searchParams.get("t");
@@ -16,4 +16,3 @@ export default async req => {
   });
 };
 
-export const config = { path: "/api/kali/access" };

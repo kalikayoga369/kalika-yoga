@@ -1,13 +1,14 @@
+import { ENV } from "./store.mjs";
 // Kali Mantra Sadhana (free offering): private delivery of the files.
 // The files live in the PRIVATE GitHub repo kalikayoga369/abundance-files, folder "kali/".
 // A download button asks GitHub for a short-lived private link and sends the browser there.
-// Uses the same Netlify environment variables as the Abundance Bundle:
+// Uses the same Cloudflare secrets as the Abundance Bundle:
 //   SMTP_PASSWORD, GITHUB_FILES_TOKEN (read-only "Contents" on abundance-files).
-import { getStore } from "@netlify/blobs";
+import { store as d1store } from "./store.mjs";
 
 export const HOURS = 6;
 export const SITE = "https://kalika.yoga";
-export const FORM = "kali-sadhana"; // the Netlify form on /kali/
+export const FORM = "kali-sadhana"; // the form on /kali/
 const REPO = "kalikayoga369/abundance-files";
 const FOLDER = "kali";
 
@@ -20,7 +21,7 @@ export const FILES = [
   { key: "guide", name: "Kali Mantra Sadhana Guide.pdf" },
 ];
 
-export const store = (consistency = "strong") => getStore({ name: "kali", consistency });
+export const store = () => d1store("kali");
 
 export const expiresAt = rec => new Date(new Date(rec.created).getTime() + HOURS * 3600e3);
 export const isExpired = rec => Date.now() > expiresAt(rec).getTime();
@@ -31,7 +32,7 @@ export async function signedUrl(fileKey) {
   if (!file) throw new Error("unknown file");
   const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FOLDER}/${encodeURIComponent(file.name)}`, {
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_FILES_TOKEN}`,
+      Authorization: `Bearer ${ENV.GITHUB_FILES_TOKEN}`,
       Accept: "application/vnd.github.object+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "kalika-yoga-site",

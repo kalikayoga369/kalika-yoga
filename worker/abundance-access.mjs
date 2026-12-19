@@ -1,6 +1,6 @@
 // Called by the download page to see which files are still available.
 // Opening the page (or an email program scanning the link) never counts as a download.
-import { store, FILES, expiresAt, isExpired, json } from "../lib/abundance.mjs";
+import { store, FILES, expiresAt, isExpired, json } from "./abundance.mjs";
 
 export default async req => {
   const url = new URL(req.url);
@@ -28,4 +28,3 @@ export default async req => {
   });
 };
 
-export const config = { path: "/api/abundance/access" };

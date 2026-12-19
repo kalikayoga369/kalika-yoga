@@ -1,9 +1,10 @@
+import { ENV } from "./store.mjs";
 // Stripe calls this when a payment finishes (event checkout.session.completed).
 // Only payments through the Abundance payment link get the files; the 14, 40 and 90 day
 // Sadhana links are ignored. Each payment gets one private link, emailed from hello@kalika.yoga.
 import crypto from "node:crypto";
-import { store, json } from "../lib/abundance.mjs";
-import { sendDownloadEmail } from "../lib/abundance-email.mjs";
+import { store, json } from "./abundance.mjs";
+import { sendDownloadEmail } from "./abundance-email.mjs";
 
 function verify(raw, header, secret) {
   if (!header || !secret) return false;
@@ -18,7 +19,7 @@ function verify(raw, header, secret) {
 export default async req => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const raw = await req.text();
-  if (!verify(raw, req.headers.get("stripe-signature"), process.env.STRIPE_WEBHOOK_SECRET)) {
+  if (!verify(raw, req.headers.get("stripe-signature"), ENV.STRIPE_WEBHOOK_SECRET)) {
     return json({ error: "bad signature" }, 400);
   }
   const event = JSON.parse(raw);
@@ -26,7 +27,7 @@ export default async req => {
     return json({ ignored: event.type });
   }
   const session = event.data.object;
-  if (!process.env.ABUNDANCE_PAYMENT_LINK_ID || session.payment_link !== process.env.ABUNDANCE_PAYMENT_LINK_ID) {
+  if (!ENV.ABUNDANCE_PAYMENT_LINK_ID || session.payment_link !== ENV.ABUNDANCE_PAYMENT_LINK_ID) {
     return json({ ignored: "other payment link" });
   }
   if (session.payment_status !== "paid") return json({ ignored: "not paid yet" });
@@ -57,4 +58,3 @@ export default async req => {
   return json({ ok: true });
 };
 
-export const config = { path: "/api/abundance/stripe-webhook" };

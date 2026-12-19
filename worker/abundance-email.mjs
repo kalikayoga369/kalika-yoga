@@ -1,12 +1,12 @@
-// Kali Mantra Sadhana download email (same design as the Abundance email), sent from hello@kalika.yoga through Porkbun (smtp.porkbun.com, port 587, STARTTLS).
-import nodemailer from "nodemailer";
-import { SITE } from "./kali.mjs";
+// The download email, sent from hello@kalika.yoga through Porkbun (smtp.porkbun.com, port 587, STARTTLS).
+import { sendFromHello } from "./mail.mjs";
+import { SITE } from "./abundance.mjs";
 
 const FROM = "hello@kalika.yoga";
 
-// Wording approved by the owner (2026-12-15). Never reword it here without her say.
-const SUBJECT = "Your Kali Mantra Sadhana";
-const THANKS = "Congratulations, you have taken a sacred step toward Kali Ma and your dharma. May Kali Ma protect you on your journey.";
+// Wording approved by the owner. Never reword it here without her say.
+const SUBJECT = "Your Abundance Mantra Sadhana";
+const THANKS = "Thank you for your donation. By giving, you have planted a seed of abundance. May it grow into a healthier, happier life for you.";
 const BUTTON = "Download Your Files";
 const SIGNOFF = "With love, Satya";
 const NEWS = "You'll also hear from Kalika Yoga with new offerings and spiritual insights. You can unsubscribe from any email at any time."; // approved by the owner 2026-12-15
@@ -20,7 +20,7 @@ const POINTS = [
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function emailParts(token) {
-  const link = `${SITE}/kali/download/?t=${encodeURIComponent(token)}`;
+  const link = `${SITE}/abundance/download/?t=${encodeURIComponent(token)}`;
   const serif = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
   const sans = "Jost, 'Helvetica Neue', Arial, sans-serif";
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,7 +33,7 @@ export function emailParts(token) {
 <tr><td align="center" style="padding:40px 32px 8px;">
 <img src="${SITE}/img/logo.png" width="72" height="72" alt="Kalika Yoga" style="display:block;border:0;">
 <p style="margin:16px 0 0;font:500 12px/1 ${sans};letter-spacing:4px;text-transform:uppercase;color:#002E2D;">Kalika Yoga™</p>
-<h1 style="margin:12px 0 0;font:500 34px/1.15 ${serif};color:#002E2D;">Kali Mantra Sadhana</h1>
+<h1 style="margin:12px 0 0;font:500 34px/1.15 ${serif};color:#002E2D;">Abundance Mantra Sadhana</h1>
 </td></tr>
 <tr><td style="padding:24px 32px 8px;font:300 17px/1.7 ${sans};color:#002E2D;text-align:center;">${esc(THANKS)}</td></tr>
 <tr><td align="center" style="padding:20px 32px 28px;">
@@ -55,14 +55,6 @@ ${POINTS.map(p => `<p style="margin:0 0 10px;">✦&nbsp; ${esc(p).replace("hello
 }
 
 export async function sendDownloadEmail(to, token) {
-  const transport = nodemailer.createTransport({
-    host: "smtp.porkbun.com",
-    name: "kalika.yoga",
-    port: 587,
-    secure: false, // STARTTLS
-    requireTLS: true,
-    auth: { user: FROM, pass: process.env.SMTP_PASSWORD },
-  });
   const { subject, html, text } = emailParts(token);
-  await transport.sendMail({ from: `"Kalika Yoga" <${FROM}>`, replyTo: FROM, to, subject, html, text });
+  await sendFromHello({ to, subject, html, text });
 }

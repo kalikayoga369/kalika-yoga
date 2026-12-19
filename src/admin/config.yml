@@ -3,6 +3,8 @@ backend:
   name: github
   repo: kalikayoga369/kalika-yoga
   branch: main
+  base_url: https://kalika.yoga   # the login step runs on this site (worker/index.mjs)
+  auth_endpoint: oauth/auth
 local_backend: true          # lets `npm run cms` + `npm start` edit posts on this computer without logging in
 
 media_folder: src/img/uploads

@@ -40,7 +40,7 @@ stripeLink: "https://buy.stripe.com/7sY28rghy6qg16F7Oq8k806"
       <p>Please be as detailed as possible in your responses to ensure the perfect Mandala Light Code is tailored for you. Once the Form is submitted, it will direct you to a Stripe payment link.</p>
       <p>Once payment is received, I will begin the creation of your unique Mandala Light Code.</p>
 
-      <form name="mandala-light-code" method="POST" action="/mandala-light-codes/" data-netlify="true" netlify-honeypot="bot-field" data-pay="{{ stripeLink }}">
+      <form name="mandala-light-code" method="POST" action="/api/form" data-pay="{{ stripeLink }}">
         <input type="hidden" name="form-name" value="mandala-light-code">
         <p hidden><label>Leave this empty<input name="bot-field"></label></p>
         <div class="row">
@@ -68,7 +68,7 @@ stripeLink: "https://buy.stripe.com/7sY28rghy6qg16F7Oq8k806"
   </div>
 </main>
 <script>
-// Sends the request to Netlify Forms (it arrives at hello@kalika.yoga), then opens the Stripe payment page.
+// Sends the request to the site (it arrives at hello@kalika.yoga), then opens the Stripe payment page.
 (() => {
   const form = document.querySelector('form[name="mandala-light-code"]');
   const status = form.querySelector('.mlc-status');
@@ -77,7 +77,7 @@ stripeLink: "https://buy.stripe.com/7sY28rghy6qg16F7Oq8k806"
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     try {
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      const r = await fetch('/api/form', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'fetch' }, body: new URLSearchParams(new FormData(form)).toString() });
       if (!r.ok) throw new Error(r.status);
       const pay = form.dataset.pay;
       if (pay) { location.href = pay + (pay.includes('?') ? '&' : '?') + 'prefilled_email=' + encodeURIComponent(form.email.value); return; }

@@ -1,7 +1,7 @@
 // A download button was pressed (a form POST, so link scanners can never trigger it).
 // Checks the link is still valid and the file has not been downloaded, marks it as used,
 // then sends the browser to GitHub's short-lived signed link for that file.
-import { store, FILES, isExpired, signedUrl } from "../lib/abundance.mjs";
+import { store, FILES, isExpired, signedUrl } from "./abundance.mjs";
 
 const back = (token, err) =>
   new Response(null, { status: 303, headers: { location: `/abundance/download/?t=${encodeURIComponent(token || "")}&e=${err}` } });
@@ -31,4 +31,3 @@ export default async req => {
   return new Response(null, { status: 303, headers: { location: link, "cache-control": "no-store" } });
 };
 
-export const config = { path: "/api/abundance/download" };

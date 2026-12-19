@@ -1,14 +1,15 @@
+import { ENV } from "./store.mjs";
 // Abundance Mantra Sadhana: private delivery of the bundle files.
 // The files live as release assets in the PRIVATE GitHub repo kalikayoga369/abundance-files
-// (release tag "abundance-v1"). They never touch the website repo or Netlify bandwidth:
+// (release tag "abundance-v1"). They never touch the website repo or the host's bandwidth:
 // a download button asks GitHub for a short-lived signed link and sends the browser there.
 //
-// Netlify environment variables (Site configuration > Environment variables):
+// Cloudflare settings (Worker > Settings > Variables and Secrets):
 //   STRIPE_WEBHOOK_SECRET      whsec_...  (secret, from the Stripe webhook endpoint)
 //   ABUNDANCE_PAYMENT_LINK_ID  plink_...  (only this Stripe payment link sends the files)
 //   SMTP_PASSWORD              password of the hello@kalika.yoga Porkbun inbox (secret)
 //   GITHUB_FILES_TOKEN         fine-grained token, read-only "Contents" on abundance-files (secret)
-import { getStore } from "@netlify/blobs";
+import { store as d1store } from "./store.mjs";
 
 export const HOURS = 6;
 export const SITE = "https://kalika.yoga";
@@ -26,7 +27,7 @@ export const FILES = [
   { key: "guide", name: "Abundance Mantra Sadhana Guide.pdf" },
 ];
 
-export const store = () => getStore({ name: "abundance", consistency: "strong" });
+export const store = () => d1store("abundance");
 
 export const expiresAt = rec => new Date(new Date(rec.created).getTime() + HOURS * 3600e3);
 export const isExpired = rec => Date.now() > expiresAt(rec).getTime();
@@ -37,7 +38,7 @@ const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 async function gh(path, accept = "application/vnd.github+json") {
   return fetch(`https://api.github.com/repos/${REPO}${path}`, {
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_FILES_TOKEN}`,
+      Authorization: `Bearer ${ENV.GITHUB_FILES_TOKEN}`,
       Accept: accept,
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "kalika-yoga-site",

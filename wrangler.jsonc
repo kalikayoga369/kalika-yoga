@@ -1,0 +1,34 @@
+// Cloudflare settings for the Kalika Yoga website.
+// Build: `npx @11ty/eleventy` makes the site in _site. Deploy: `npx wrangler deploy`.
+// Secrets are stored in Cloudflare, never here: STRIPE_WEBHOOK_SECRET, SMTP_PASSWORD,
+// GITHUB_FILES_TOKEN, GITHUB_CLIENT_SECRET.
+{
+  "name": "kalika-yoga",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the forms, downloads and blog-editor login run code; every page and picture is served directly (free and unlimited).
+    "run_worker_first": ["/api/*", "/oauth/*"]
+  },
+  "d1_databases": [
+    // Download links and form entries (worker/schema.sql).
+    { "binding": "DB", "database_name": "kalika-yoga" }
+  ],
+  "send_email": [
+    // Form emails can only ever go to the owner's own inbox.
+    { "name": "EMAIL", "destination_address": "hello@kalika.yoga" }
+  ],
+  "vars": {
+    "FORM_FROM": "forms@kalika.yoga",
+    "FORM_TO": "hello@kalika.yoga",
+    // Only this Stripe payment link sends the Abundance files.
+    "ABUNDANCE_PAYMENT_LINK_ID": "",
+    // Public ID of the blog editor's GitHub login app.
+    "GITHUB_CLIENT_ID": ""
+  },
+  "observability": { "enabled": true }
+}
