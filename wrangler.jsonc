@@ -25,5 +25,10 @@
     "GITHUB_CLIENT_ID": "Ov23liVWA2NDt5r83GRD"
   },
   "workers_dev": true,
+  // The real web addresses. A Cloudflare Redirect Rule sends www.kalika.yoga to kalika.yoga before it reaches this Worker.
+  "routes": [
+    { "pattern": "kalika.yoga", "custom_domain": true },
+    { "pattern": "www.kalika.yoga", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }
