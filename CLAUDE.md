@@ -1,11 +1,11 @@
 # Kalika Yoga™ website (https://kalika.yoga)
 
-Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Cloudflare (Worker `kalika-yoga`, moving from Netlify, branch `cloudflare`). Pushing to `main` deploys automatically.
+Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Cloudflare (Worker `kalika-yoga`, account voiceofpythia@gmail.com, moved from Netlify on 19 December 2026). Pushing to `main` deploys automatically, for free.
 
 ## Hosting and accounts (owner's own)
 - Code: GitHub `kalikayoga369/kalika-yoga` (originally forked from JimiCohen/kalika-yoga; the owner's repo is now the source of truth).
-- Hosting: Netlify site `kalika-yoga-d5u1` on the owner's Netlify team, with `kalika.yoga` as primary domain and `www.kalika.yoga` redirecting to it. HTTPS is automatic. The site must stay **public** (Netlify visibility setting).
-- Domain: registered at Porkbun in the owner's account; its DNS already points to Netlify, so leave Porkbun alone unless Netlify asks for changes.
+- Hosting: Cloudflare Worker `kalika-yoga` (wrangler.jsonc) serves `kalika.yoga`; a Cloudflare Redirect Rule sends `www.kalika.yoga` to it. Test address: kalika-yoga.voiceofpythia.workers.dev. The old Netlify site `kalika-yoga-d5u1` has builds stopped and is kept only as a backup for now.
+- Domain: registered at Porkbun; its nameservers point to Cloudflare, which holds all DNS records. The email records (Porkbun MX, SPF, DKIM, DMARC) must never be changed.
 - Forms: the five forms post to `/api/form` (worker/index.mjs). Each entry is saved in the D1 database `kalika-yoga` (table `entries`) and emailed to hello@kalika.yoga from the hello@kalika.yoga inbox itself (SMTP, worker/mail.mjs). The Kali form also emails the visitor their download link.
 - Customer emails (Abundance and Kali downloads) are sent from the hello@kalika.yoga Porkbun inbox over SMTP (worker/mail.mjs). Download links and once-only download records live in D1 (table `records`, worker/store.mjs). Secrets in Cloudflare: STRIPE_WEBHOOK_SECRET, SMTP_PASSWORD, GITHUB_FILES_TOKEN, GITHUB_CLIENT_SECRET.
 - Stripe webhook for Abundance: https://kalika.yoga/api/abundance/stripe-webhook
