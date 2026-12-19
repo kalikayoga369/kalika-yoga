@@ -24,5 +24,6 @@
     // Public ID of the blog editor's GitHub login app.
     "GITHUB_CLIENT_ID": ""
   },
+  "workers_dev": true,
   "observability": { "enabled": true }
 }
