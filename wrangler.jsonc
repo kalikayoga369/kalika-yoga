@@ -22,7 +22,7 @@
     // Only this Stripe payment link sends the Abundance files.
     "ABUNDANCE_PAYMENT_LINK_ID": "plink_1UhO8fEDhReZiLDfJ3SfVFWa",
     // Public ID of the blog editor's GitHub login app.
-    "GITHUB_CLIENT_ID": ""
+    "GITHUB_CLIENT_ID": "Ov23liVWA2NDt5r83GRD"
   },
   "workers_dev": true,
   "observability": { "enabled": true }
