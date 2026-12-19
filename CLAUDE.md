@@ -1,13 +1,15 @@
 # Kalika Yoga™ website (https://kalika.yoga)
 
-Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Pushing to `main` deploys automatically.
+Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Cloudflare (Worker `kalika-yoga`, moving from Netlify, branch `cloudflare`). Pushing to `main` deploys automatically.
 
 ## Hosting and accounts (owner's own)
 - Code: GitHub `kalikayoga369/kalika-yoga` (originally forked from JimiCohen/kalika-yoga; the owner's repo is now the source of truth).
 - Hosting: Netlify site `kalika-yoga-d5u1` on the owner's Netlify team, with `kalika.yoga` as primary domain and `www.kalika.yoga` redirecting to it. HTTPS is automatic. The site must stay **public** (Netlify visibility setting).
 - Domain: registered at Porkbun in the owner's account; its DNS already points to Netlify, so leave Porkbun alone unless Netlify asks for changes.
-- Forms: Netlify Forms (enrollment form), with email notifications to Hello@kalika.yoga.
-- Blog editor (`/admin`): Decap CMS saving to `kalikayoga369/kalika-yoga`; login uses Netlify's GitHub OAuth provider.
+- Forms: the five forms post to `/api/form` (worker/index.mjs). Each entry is saved in the D1 database `kalika-yoga` (table `entries`) and emailed to hello@kalika.yoga through Cloudflare email sending. The Kali form also emails the visitor their download link.
+- Customer emails (Abundance and Kali downloads) are sent from the hello@kalika.yoga Porkbun inbox over SMTP (worker/mail.mjs). Download links and once-only download records live in D1 (table `records`, worker/store.mjs). Secrets in Cloudflare: STRIPE_WEBHOOK_SECRET, SMTP_PASSWORD, GITHUB_FILES_TOKEN, GITHUB_CLIENT_SECRET.
+- Stripe webhook for Abundance: https://kalika.yoga/api/abundance/stripe-webhook
+- Blog editor (`/admin`): Decap CMS saving to `kalikayoga369/kalika-yoga`; login runs on the site itself (`/oauth/auth`, worker/index.mjs) with a GitHub OAuth app.
 
 ## Run locally
 - `npm install`, then `npm start` (http://localhost:8080)
@@ -23,7 +25,7 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 - `src/_includes/post.njk`: blog post layout
 - `src/reflections/posts/*.md`: blog posts (front matter: title, seoTitle, date, author, description, image, imageAlt, keywords)
 - `src/styles.css`, `src/main.js`: all styling and scroll/parallax effects (vanilla JS, respects prefers-reduced-motion)
-- `src/admin/`: Decap CMS (GitHub backend, login via Netlify OAuth provider)
+- `src/admin/`: Decap CMS (GitHub backend, login via the site's own `/oauth` step)
 - `src/_data/site.json`: two links the owner sets at /admin, Settings > Scheduling. `bookingUrl` is her Google Calendar booking page (appointment schedule, `https://calendar.google.com/calendar/appointments/schedules/...`, Mon–Sun 8am–9:30pm WITA (no class starts at 9pm), 60 min, 30 min buffer, Google Meet); it shows the booking calendar in an iframe (`?gv=true`) on the page after the enrollment form. Stripe's Sadhana payment links redirect after payment to `/enrollmentform?path=14|40|90`. `donateUrl` (the Donate Trees links) is left empty on purpose since 2026-12-10: the owner removed tree-only donations because Stripe's per-payment fee ate most of a small gift. Mangroves stay as an add-on on the Sadhana payment pages; the "add more mangroves" sentence in the Book Now note (`<dialog id="give">` in `sadhana.njk`, opened by `main.js`) always shows. The booking iframe is hidden while `bookingUrl` is empty.
 - `src/_data/seo.json`: tab/Google title, Google description and keywords for every main page (pages pick theirs via `seoPage` in front matter); the owner edits it at /admin, Settings > Page SEO. Change SEO there, not in the page files.
 - `src/sitemap.njk`, `src/robots.njk`, `src/llms.njk`: SEO / AI-search files
@@ -32,7 +34,7 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 ## Rules
 - Every "Kalika Yoga" on HTML pages automatically gets ™ (transform in `eleventy.config.js`); don't add it by hand.
 - Brand colors: teal #002E2D, charcoal #1C1D20, plum #2E002A, sage #C5D0AE, parchment #FFF7DE, gold #D9B56A. Fonts: Cormorant Garamond + Jost.
-- Emails sent to customers (netlify/lib/*-email.mjs): parchment page, light sage card, parchment boxes, dark teal #002E2D for all text and the button (button text parchment). No gold or yellow. The logo stays as it is. Apply this to every future email, and keep the "light only" colour-scheme tags so dark mode cannot change the colours.
+- Emails sent to customers (worker/*-email.mjs): parchment page, light sage card, parchment boxes, dark teal #002E2D for all text and the button (button text parchment). No gold or yellow. The logo stays as it is. Apply this to every future email, and keep the "light only" colour-scheme tags so dark mode cannot change the colours.
 - Keep the giving-back statement (8% Treegens, 1.5% carbon removal via Stripe Climate) in the footer and the Sadhana section.
 - Never reword the owner's text, and don't add new headings or labels without asking. The offerings are "Sadhanas", never "programs".
 - The About text in `src/about.njk` (five paragraphs, from "Satya Mataji Padma is a mystic…" to "…blossom throughout the world.") is the owner's own wording, given on 2026-12-06. Never reword, shorten, split or reorder it; use it word for word anywhere else it appears (e.g. `ai-seo/llms.md`).
